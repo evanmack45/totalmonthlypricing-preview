@@ -141,7 +141,7 @@ ${firstOrder.map((id) => tile(byIdAll.get(id))).join('\n')}
   <p>Monthly plans count 12 times a year, yearly plans once. The total to age ${END} multiplies one year by the years you have left, at today's price.</p>
   <p>Today's list prices, held flat. Real prices tend to rise. Taxes not included.</p>
   <p>US list prices for new subscribers, checked ${asOf}. Intro and student prices left out.</p>
-  <p>This page has no accounts, cookies or ads. Your picks stay in your browser.</p>
+  <p>This page has no accounts, cookies or ads. We count page views with Cloudflare Web Analytics, which does not receive your picks. Your picks live in the page, and in the link if you copy it.</p>
   <p>Start here lists large published subscriber counts. Each count is for the whole service, not the plan on the tile. Sources are under each i.</p>
   <p>Logos belong to their owners.</p>
  </details>
@@ -175,6 +175,7 @@ ${firstOrder.map((id) => tile(byIdAll.get(id))).join('\n')}
 </dialog>
 <script type="application/json" id="data">${JSON.stringify({ asOf, end: END, example: EXAMPLE, start: popIds, items: data.items.map(({ id, service, plan, price, per, source, checked, then }) => ({ id, service, plan, price, per, source, checked, then })) }).replace(/</g, '\\u003c')}</script>
 <script src="scan.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa90a8e64a1e450c81d51544ab7d80f1"}'></script>
 </body>
 </html>`;
 }

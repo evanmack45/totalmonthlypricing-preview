@@ -304,6 +304,7 @@ ${phRows}
   <p class="hist-note">Disney+ launched as one plan. The <a href="${esc(hist.find((i) => i.id === 'disney-ads').then.url)}" rel="noopener">$6.99</a> figure is that launch price, not a 2019 ads or Premium tier.</p>
   <p class="hist-note">Xbox Game Pass also launched as one plan. Essential is the same dollar amount today. The full current list, with a source on every row, is on the <a href="../#prices">home page</a>.</p>
 </main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa90a8e64a1e450c81d51544ab7d80f1"}'></script>
 </body>
 </html>`;
 
@@ -400,6 +401,7 @@ ${CSV_COLS.map(([n, d]) => `      <tr><th scope="row"><code>${n}</code></th><td>
   <p class="hist-note">Some launch prices are for the first plan, not today's plans. Disney+ and Xbox Game Pass launched with one plan. The note for each is in prices.json, not in the CSV.</p>
          <p class="hist-note">The same data as JSON is in <a href="prices.json">prices.json</a>. The receipt that uses it is on the <a href="../">home page</a>.</p>
 </main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa90a8e64a1e450c81d51544ab7d80f1"}'></script>
 </body>
 </html>`;
 
