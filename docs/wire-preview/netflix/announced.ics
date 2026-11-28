@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Total Monthly Pricing//Price Hike Wire//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Price Hike Wire: Netflix
+BEGIN:VEVENT
+UID:netflix-ads-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Standard with ads $7.99 to $8.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-prem-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Premium $24.99 to $26.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Standard $17.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-ads-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Standard with ads $6.99 to $7.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-prem-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Premium $22.99 to $24.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Standard $15.49 to $17.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2022-01-14@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20220114
+DTEND;VALUE=DATE:20220115
+SUMMARY:Netflix Standard $13.99 to $15.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 14 Jan 20
+ 22\; announced 14 Jan 2022. Source: https://help.netflix.com/en/node/2492
+ 6
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

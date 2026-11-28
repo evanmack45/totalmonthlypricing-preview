@@ -1,0 +1,202 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Wire Ledger",
+ "type": "object",
+ "required": [
+  "updated",
+  "region",
+  "currency",
+  "rule",
+  "rows",
+  "default_basket",
+  "baseline_year",
+  "baselines"
+ ],
+ "properties": {
+  "updated": {
+   "type": "string",
+   "format": "date"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "service",
+     "plan",
+     "region",
+     "currency",
+     "per",
+     "old_price",
+     "new_price",
+     "effective_date",
+     "date_kind",
+     "stamp",
+     "sources",
+     "checked",
+     "t1_tracked"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+-\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "service": {
+      "type": "string"
+     },
+     "plan": {
+      "type": "string"
+     },
+     "t1_id": {
+      "type": "string",
+      "description": "id in T1 prices.json, if T1 tracks this plan"
+     },
+     "region": {
+      "const": "US"
+     },
+     "currency": {
+      "const": "USD"
+     },
+     "per": {
+      "enum": [
+       "month",
+       "year"
+      ]
+     },
+     "old_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "new_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "effective_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "date_kind": {
+      "enum": [
+       "effective_new",
+       "effective_existing",
+       "announced",
+       "reported"
+      ]
+     },
+     "announced_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "stamp": {
+      "enum": [
+       "HIKED",
+       "SAME",
+       "CUT"
+      ]
+     },
+     "sources": {
+      "type": "object",
+      "required": [
+       "primary",
+       "news"
+      ],
+      "properties": {
+       "primary": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        }
+       },
+       "news": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "format": "uri"
+        }
+       }
+      }
+     },
+     "wayback": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^https://web\\.archive\\.org/web/\\d{14}/"
+      }
+     },
+     "checked": {
+      "type": "string",
+      "format": "date"
+     },
+     "note": {
+      "type": "string"
+     },
+     "t1_tracked": {
+      "type": "boolean",
+      "description": "false = plan T1 does not track (Duo/Family/Student etc.); shown in the ledger only"
+     }
+    }
+   }
+  },
+  "default_basket": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "T1 ids of the six default plans; each needs a baseline in January of baseline_year"
+  },
+  "baseline_year": {
+   "type": "integer"
+  },
+  "baselines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "service",
+     "plan",
+     "t1_id",
+     "as_of",
+     "price",
+     "wayback",
+     "sources",
+     "checked"
+    ],
+    "properties": {
+     "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "date of the first Wayback snapshot; must fall in January of baseline_year"
+     },
+     "price": {
+      "type": "number"
+     },
+     "stamp": {
+      "enum": [
+       "SAME"
+      ]
+     },
+     "unchanged_snapshots": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "SAME only: later Wayback snapshots showing the same price, one from 2026"
+     },
+     "wayback": {
+      "type": "array",
+      "minItems": 1
+     },
+     "sources": {
+      "type": "object"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

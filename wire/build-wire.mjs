@@ -1,0 +1,194 @@
+// The Price Hike Wire preview: writes docs/wire-preview/ (receipt + tape, 3 service pages, feeds, .ics, stamps).
+// Preview rules: noindex, canonical = planned final URL, not in the sitemap, not linked from live pages, no beacon.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { buildPlans, compute, money, dayFmt, monFmt, slug, c, FIRST_YEAR } from '../src/wire/model.js';
+import { receiptHTML, WORD } from '../src/wire/receipt.js';
+
+const SITE = 'https://totalmonthlypricing.com/';
+const PRE = 'wire-preview/';
+export const WIRE_SERVICES = ['Netflix', 'Spotify', 'Disney+'];
+export const DEFAULT_IDS = ['netflix-std', 'spotify', 'disney-premium', 'yt-premium', 'apple-tv', 'icloud-200'];
+const INK = { hiked: '#b2300b', same: '#4a4650', cut: '#1f6b3a' };
+// How to cancel: steps restated from each company's own help page, read 11/28/2026.
+const CANCEL = {
+  Netflix: { url: 'https://help.netflix.com/en/node/407', title: 'Netflix Help Center, How to cancel Netflix', steps: ['Open the Manage your membership page. Sign in if asked.', 'Tap or click Cancel.', 'Tap or click Finish Cancellation.'], note: 'Netflix says signing out or deleting the app does not cancel the account.' },
+  Spotify: { url: 'https://support.spotify.com/us/article/cancel-premium/', title: 'Spotify Support, How to cancel Premium plans', steps: ['Open Manage your plan on your account page.', 'Select Cancel subscription.'], note: 'Spotify says Premium stays until your next billing date, then the account turns free. If a phone or internet company bills you, cancel with them.' },
+  'Disney+': { url: 'https://help.disneyplus.com/article/disneyplus-cancel', title: 'Disney+ Help Center, How to cancel Disney+', steps: ['Log in at DisneyPlus.com in a computer or phone browser.', 'Select your Profile, then Account.', 'Select your Disney+ subscription under Subscription.', 'Select Cancel Subscription.'], note: 'Disney+ says you keep access to the end of the current term. If another company bills you, cancel with them.' },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const host = (u) => new URL(u).hostname.replace(/^www\./, '');
+const fnv = (s) => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
+const wbLabel = (u) => { const m = /web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})/.exec(u); return m ? `Wayback ${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[1]}` : null; };
+const linkLabel = (u) => wbLabel(u) || host(u);
+const firstSrc = (r) => r.sources.primary[0] && !/web\.archive\.org/.test(r.sources.primary[0]) ? r.sources.primary[0] : r.sources.news[0] || r.sources.primary[0] || r.wayback[0];
+const kindLabel = { effective_new: 'new subscribers from', effective_existing: 'existing subscribers from', announced: 'announced', reported: 'reported' };
+
+export function stampSVG(tmpl, service, state) {
+  let h = fnv(slug(service) + state); const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0) % 10000) / 10000;
+  let gaps = ''; for (let i = 0; i < 26; i++) gaps += `<circle cx="${(8 + rnd() * 104).toFixed(1)}" cy="${(8 + rnd() * 104).toFixed(1)}" r="${(0.6 + rnd() * 1.8).toFixed(1)}" fill="#000"/>`;
+  const word = WORD[state], name = service.toUpperCase();
+  return tmpl.trim().replaceAll('{{UID}}', `${slug(service)}-${state}`).replaceAll('{{LABEL}}', esc(`${word} stamp: ${service}`)).replace('{{GAPS}}', gaps)
+    .replace('{{TILT}}', ((rnd() * 14) - 7).toFixed(1)).replaceAll('{{INK}}', INK[state]).replace('{{R2}}', (42 + rnd() * 2).toFixed(1))
+    .replace('{{DASH}}', rnd() > 0.5 ? ' stroke-dasharray="3 2"' : '').replace('{{SIZE}}', word.length > 4 ? '21' : '24').replace('{{WORD}}', word).replace('{{SERVICE}}', esc(name.length > 16 ? name.slice(0, 16) : name));
+}
+
+const head = ({ title, desc, canonical, css = 'wire.css', extra = '' }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${canonical}">
+<meta name="theme-color" content="#1d1b22">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/departure.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${css}">
+${extra}</head>`;
+
+function tapeHTML(rows, base) {
+  const item = (r, dup) => `<li class="tp tp-${r.stamp.toLowerCase()}"><span class="tp-s">${esc(r.service.toUpperCase())}</span> <span class="tp-w">${r.stamp}</span> <span class="tp-p">${esc(r.plan)} ${money(c(r.old_price))}→${money(c(r.new_price))}</span> <span class="tp-d">${r.date_kind === 'announced' ? 'ann. ' : r.date_kind === 'reported' ? 'rep. ' : ''}${dayFmt(r.effective_date)}</span> <a class="tp-a" href="${esc(firstSrc(r))}" rel="noopener"${dup ? ' tabindex="-1"' : ''}>${esc(host(firstSrc(r)))}</a></li>`;
+  return `<div class="tape-wrap" id="tape">
+ <button type="button" class="tape-btn" id="tape-pause" aria-pressed="false" aria-controls="tape-track"><span class="tb-ic" aria-hidden="true">❚❚</span><span class="tb-t">Pause</span></button>
+ <div class="tape" role="region" aria-label="Price changes, newest first" tabindex="0"><div class="tape-track" id="tape-track"><ul class="tape-list">${rows.map((r) => item(r, false)).join('')}</ul><ul class="tape-list tape-dup" aria-hidden="true">${rows.map((r) => item(r, true)).join('')}</ul></div></div>
+ <button type="button" class="tape-btn" id="tape-list" aria-pressed="false" aria-controls="tape-track"><span class="tb-t">List</span></button>
+</div>`;
+}
+
+function stepChart(svcRows, plans, ids, today) {
+  const W = 640, H = 200, T = 8, B = 8, x0 = Date.parse(`${FIRST_YEAR}-01-01`), x1 = Date.parse(today);
+  const series = ids.map((id) => plans[id]).filter(Boolean);
+  const maxC = Math.max(...series.flatMap((p) => [p.startC, ...p.steps.map((s) => s.c)]), 100);
+  const X = (d) => ((Date.parse(d) - x0) / (x1 - x0)) * W, Y = (v) => T + (1 - v / (maxC * 1.08)) * (H - T - B);
+  const cols = ['#b2300b', '#1d1b22', '#6b6672', '#1f6b3a'];
+  const paths = series.map((p, i) => { const from = p.from < `${FIRST_YEAR}-01-01` ? `${FIRST_YEAR}-01-01` : p.from; let d = `M${X(from).toFixed(1)},${Y(p.startC).toFixed(1)}`;
+    for (const s of p.steps) d += ` H${X(s.date).toFixed(1)} V${Y(s.c).toFixed(1)}`; d += ` H${W}`;
+    return `<path d="${d}" fill="none" stroke="${cols[i % 4]}" stroke-width="3" vector-effect="non-scaling-stroke"/>`; });
+  const years = []; for (let y = FIRST_YEAR; `${y}-01-01` <= today; y++) years.push(y);
+  const grid = years.map((y) => `<line x1="${X(`${y}-01-01`).toFixed(1)}" x2="${X(`${y}-01-01`).toFixed(1)}" y1="0" y2="${H}" class="g" vector-effect="non-scaling-stroke"/>`).join('');
+  const axis = years.map((y) => { const s = Date.parse(`${y}-01-01`), e = Math.min(Date.parse(`${y + 1}-01-01`), x1); return `<span style="flex:${((e - s) / (x1 - x0)).toFixed(4)}">${y}</span>`; }).join('');
+  const legend = series.map((p, i) => { const last = p.steps.length ? p.steps.at(-1).c : p.startC; return `<li><i style="background:${cols[i % 4]}"></i>${esc(p.plan)} ${money(p.startC)} → ${money(last)}${p.from > `${FIRST_YEAR}-01-01` ? `, records begin ${dayFmt(p.from)}` : ''}</li>`; }).join('');
+  return `<svg class="step" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Step chart of ${esc(series.map((p) => p.plan).join(', '))} prices since ${FIRST_YEAR}. The legend and the list below give every value.">${grid}${paths.join('')}</svg><div class="axis" aria-hidden="true">${axis}</div><ul class="legend">${legend}</ul>`;
+}
+
+const ledgerItem = (r) => `<li class="lg"><div class="lg-top"><span class="lg-d">${dayFmt(r.effective_date)}</span><span class="lg-w lg-${r.stamp.toLowerCase()}">${r.stamp}</span></div>
+<div class="lg-p"><b>${esc(r.plan)}</b> ${money(c(r.old_price))} → ${money(c(r.new_price))}</div>
+<div class="lg-k">${esc(kindLabel[r.date_kind])} ${dayFmt(r.effective_date)}${r.announced_date && r.announced_date !== r.effective_date ? `; announced ${dayFmt(r.announced_date)}` : ''}${r.t1_tracked ? '' : '; plan not on the receipt'}</div>
+<div class="lg-s">${[...new Set([...r.sources.primary, ...r.sources.news, ...r.wayback])].map((u) => `<a href="${esc(u)}" rel="noopener">${esc(linkLabel(u))}</a>`).join(' ')}</div>
+${r.note ? `<p class="lg-n">${esc(r.note)}</p>` : ''}</li>`;
+
+function atom({ id, title, self, alt, rows, updated }) {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>${id}</id>
+<title>${esc(title)}</title>
+<subtitle>Verified US list-price changes. Each entry links its sources.</subtitle>
+<link rel="self" type="application/atom+xml" href="${self}"/>
+<link rel="alternate" type="text/html" href="${alt}"/>
+<updated>${updated}T00:00:00Z</updated>
+<author><name>Total Monthly Pricing</name><uri>${SITE}</uri></author>
+${rows.map((r) => `<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/${r.id}</id>
+<title>${esc(`${r.service} ${r.plan}: ${money(c(r.old_price))} to ${money(c(r.new_price))} (${r.stamp})`)}</title>
+<updated>${r.effective_date}T12:00:00Z</updated>
+<published>${r.effective_date}T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="${esc(firstSrc(r))}"/>
+<category term="${r.stamp}"/>
+<content type="html">${esc(`<p>${r.service} ${r.plan}, US, per month: ${money(c(r.old_price))} to ${money(c(r.new_price))}, ${kindLabel[r.date_kind]} ${dayFmt(r.effective_date)}.</p>${r.note ? `<p>${r.note}</p>` : ''}<p>Sources: ${[...r.sources.primary, ...r.sources.news, ...r.wayback].map((u) => `<a href="${u}">${host(u)}</a>`).join(', ')}</p>`)}</content>
+</entry>`).join('\n')}
+</feed>
+`;
+}
+
+function ics(rows, name, stampDate) {
+  const fold = (line) => { const out = []; let s = line; while (Buffer.byteLength(s) > 74) { let n = 74; while (Buffer.byteLength(s.slice(0, n)) > 74) n--; out.push(s.slice(0, n)); s = ' ' + s.slice(n); } out.push(s); return out.join('\r\n'); };
+  const tx = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const next = (d) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Total Monthly Pricing//Price Hike Wire//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${tx(name)}`];
+  for (const r of rows) lines.push('BEGIN:VEVENT', `UID:${r.id}@totalmonthlypricing.com`, `DTSTAMP:${stampDate.replace(/-/g, '')}T000000Z`, `DTSTART;VALUE=DATE:${r.effective_date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${next(r.effective_date)}`,
+    `SUMMARY:${tx(`${r.service} ${r.plan} ${money(c(r.old_price))} to ${money(c(r.new_price))}`)}`, `DESCRIPTION:${tx(`${r.stamp}. US list price per month. ${kindLabel[r.date_kind]} ${dayFmt(r.effective_date)}${r.announced_date ? `; announced ${dayFmt(r.announced_date)}` : ''}. Source: ${firstSrc(r)}`)}`, `URL:${firstSrc(r)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+export function buildWire({ here, out, prices }) {
+  const ledger = JSON.parse(readFileSync(join(here, 'data/ledger.json'), 'utf8'));
+  const tmpl = readFileSync(join(here, 'src/wire/stamp.svg.tmpl'), 'utf8');
+  const today = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10); // build day, CT
+  const dir = join(out, PRE);
+  mkdirSync(join(dir, 'stamps'), { recursive: true });
+  // Stamps: one template, every service x HIKED/SAME/CUT.
+  const services = [...new Set([...prices.items.map((i) => i.service), ...ledger.rows.map((r) => r.service)])];
+  for (const s of services) for (const st of ['hiked', 'same', 'cut']) writeFileSync(join(dir, 'stamps', `${slug(s)}-${st}.svg`), stampSVG(tmpl, s, st) + '\n');
+  const rows = [...ledger.rows].sort((a, b) => b.effective_date.localeCompare(a.effective_date) || a.id.localeCompare(b.id));
+  const plans = buildPlans(ledger, prices);
+  const R = compute(plans, DEFAULT_IDS, FIRST_YEAR, today);
+  const thisYear = +today.slice(0, 4);
+  const groups = [];
+  for (const p of Object.values(plans)) { let g = groups.find((x) => x.name === p.group); if (!g) groups.push((g = { name: p.group, items: [] })); g.items.push(p); }
+  const pickList = groups.map((g) => `<fieldset><legend>${esc(g.name)}</legend>${g.items.map((p) => `<label class="pk"><input type="checkbox" value="${p.id}"${DEFAULT_IDS.includes(p.id) ? ' checked' : ''}><span class="pk-n">${esc(p.service)} ${esc(p.plan)}</span><span class="pk-p">${money(p.nowC)}</span><span class="pk-r">${p.from <= `${FIRST_YEAR}-01-01` ? `records from Jan ${FIRST_YEAR}` : `records begin ${dayFmt(p.from)}`}</span></label>`).join('')}</fieldset>`).join('');
+  const modelData = { plans, firstYear: FIRST_YEAR, defaults: DEFAULT_IDS, built: today };
+  const home = `${head({ title: 'The Price Hike Wire: your apps, priced since you joined (preview)', desc: 'A receipt of what the same subscriptions cost now versus the year you joined, from a dated, sourced ledger of US price changes.', canonical: SITE })}
+<body class="wire">
+<a class="skip" href="#receipt">Skip to the receipt</a>
+${tapeHTML(rows)}
+<main class="w-main">
+<div class="w-intro"><h1>Your apps got pricier. Here's the receipt.</h1>
+<p class="lede">Same plans, priced since you joined, with a date and a source on each change.</p></div>
+<div class="w-ctrl">
+ <label class="sel"><span class="vh">Year you joined</span><select id="join">${Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i).map((y) => `<option value="${y}"${y === FIRST_YEAR ? ' selected' : ''}>Joined ${y}</option>`).join('')}</select></label>
+ <button type="button" class="b-ghost" id="apps-btn" aria-haspopup="dialog">Apps <span id="apps-n">(${DEFAULT_IDS.length})</span></button>
+ <button type="button" class="b-ink" id="share-btn" aria-haspopup="dialog">Share</button>
+</div>
+<article class="receipt" id="receipt" aria-label="Receipt" aria-live="polite">${receiptHTML(R, `stamps/${slug(R.stamp.service)}-${R.stamp.state}.svg`)}</article>
+<nav class="w-svc" aria-label="Price history by service"><span class="w-svc-l">Price history by service</span> ${WIRE_SERVICES.map((s) => `<a href="${slug(s)}/">${esc(s)}</a>`).join(' ')}</nav>
+<footer class="w-foot"><p>US list prices for new subscribers, month by month from the 1st. Existing subscribers often paid later. A plan with no record for a month is left out, never guessed. Your picks stay in this page and its link.</p>
+<p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p></footer>
+</main>
+<dialog id="pick" aria-labelledby="pick-h"><form method="dialog" class="dlg"><h2 id="pick-h">Your apps</h2><div class="pk-list">${pickList}</div><div class="dlg-acts"><button type="button" class="b-ghost" id="pick-clear">Clear</button><button class="b-ink" value="done">Done</button></div></form></dialog>
+<dialog id="share" aria-labelledby="share-h"><div class="dlg"><h2 id="share-h">Share your receipt</h2><img id="share-img" alt="Your receipt as an image" width="540" height="675"><p class="share-url"><span class="vh">Link: </span><span id="share-url"></span></p><div class="dlg-acts"><button type="button" class="b-ghost" id="share-copy">Copy link</button><a class="b-ghost" id="share-dl" download="price-hike-receipt.png" href="#">Download image</a><button type="button" class="b-ink" id="share-native" hidden>Share…</button><button type="button" class="b-ghost" id="share-close">Close</button></div><p class="share-note" id="share-note" role="status"></p></div></dialog>
+<script id="wire-data" type="application/json">${JSON.stringify(modelData).replace(/</g, '\\u003c')}</script>
+<script type="module" src="wire.js"></script>
+</body>
+</html>
+`;
+  writeFileSync(join(dir, 'index.html'), home);
+  copyFileSync(join(here, 'src/wire/wire.css'), join(dir, 'wire.css'));
+  copyFileSync(join(here, 'src/wire/wire.js'), join(dir, 'wire.js'));
+  copyFileSync(join(here, 'src/wire/model.js'), join(dir, 'model.js'));
+  copyFileSync(join(here, 'src/wire/receipt.js'), join(dir, 'receipt.js'));
+  copyFileSync(join(here, 'data/ledger.json'), join(dir, 'ledger.json'));
+  const updated = ledger.updated;
+  writeFileSync(join(dir, 'feed.xml'), atom({ id: 'tag:totalmonthlypricing.com,2026:wire', title: 'The Price Hike Wire: all changes', self: `${SITE}${PRE}feed.xml`, alt: `${SITE}${PRE}`, rows, updated }));
+  writeFileSync(join(dir, 'announced.ics'), ics(rows, 'Price Hike Wire: announced price dates', updated));
+  for (const s of WIRE_SERVICES) {
+    const sl = slug(s), sr = rows.filter((r) => r.service === s), cx = CANCEL[s];
+    const now = prices.items.filter((i) => i.service === s);
+    const ids = now.filter((i) => i.per === 'month' && (ledger.rows.some((r) => r.t1_id === i.id))).map((i) => i.id);
+    const last = sr[0], st = last.stamp.toLowerCase();
+    mkdirSync(join(dir, sl), { recursive: true });
+    const page = `${head({ title: `${s} price history, US (preview)`, desc: `Every verified US ${s} price change since ${FIRST_YEAR}, with dates and sources, how to cancel, and feeds.`, canonical: `${SITE}${sl}/`, css: '../wire.css' })}
+<body class="wire svc">
+<header class="s-top"><a href="../" class="s-back">← The receipt</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
+<main class="s-main">
+<div class="s-head"><div><h1>${esc(s)} price history</h1><p class="lede">The latest change: on ${dayFmt(last.effective_date)}, ${esc(last.plan)} went from ${money(c(last.old_price))} to ${money(c(last.new_price))}.</p></div><img class="s-stamp" src="../stamps/${sl}-${st}.svg" alt="${WORD[st]} stamp: ${esc(s)}" width="120" height="120"></div>
+<section aria-labelledby="h-now"><h2 id="h-now">Today, per month</h2><ul class="s-now">${now.map((i) => `<li><span>${esc(i.plan)}</span><span class="num">${money(c(i.price))}${i.per === 'year' ? '/yr' : ''}</span><a href="${esc(i.source)}" rel="noopener">${esc(host(i.source))}</a><span class="ck">checked ${dayFmt(i.checked)}</span></li>`).join('')}</ul></section>
+<section aria-labelledby="h-hist"><h2 id="h-hist">Every change since ${FIRST_YEAR}</h2>
+<figure class="s-chart">${stepChart(sr, plans, ids, today)}<figcaption>Receipt plans only. A line starts where its records begin.</figcaption></figure>
+<ol class="ledger">${sr.map(ledgerItem).join('')}</ol></section>
+<section aria-labelledby="h-cancel" id="cancel"><h2 id="h-cancel">How to cancel</h2><ol class="s-steps">${cx.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="s-note">${esc(cx.note)} Steps from <a href="${cx.url}" rel="noopener">${esc(cx.title)}</a>, read 28 Nov 2026.</p></section>
+<section aria-labelledby="h-follow" id="follow"><h2 id="h-follow">Follow ${esc(s)} prices</h2>
+<ul class="s-follow"><li><a href="feed.xml">${esc(s)} feed (Atom)</a></li><li><a href="../feed.xml">All changes (Atom)</a></li><li><a href="announced.ics">${esc(s)} dates (.ics)</a></li><li><a href="../announced.ics">All dates (.ics)</a></li></ul>
+<div class="kit-slot" role="note"><b>Reserved for email alerts</b><br>A Kit sign-up form may go here later. For now, follow by feed or calendar.</div></section>
+</main>
+</body>
+</html>
+`;
+    writeFileSync(join(dir, sl, 'index.html'), page);
+    writeFileSync(join(dir, sl, 'feed.xml'), atom({ id: `tag:totalmonthlypricing.com,2026:wire/${sl}`, title: `The Price Hike Wire: ${s}`, self: `${SITE}${PRE}${sl}/feed.xml`, alt: `${SITE}${PRE}${sl}/`, rows: sr, updated }));
+    writeFileSync(join(dir, sl, 'announced.ics'), ics(sr, `Price Hike Wire: ${s}`, updated));
+  }
+  return { rows: rows.length, R, today };
+}

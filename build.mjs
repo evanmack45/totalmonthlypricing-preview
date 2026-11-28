@@ -9,6 +9,11 @@ const data = JSON.parse(readFileSync(join(here, 'data/prices.json'), 'utf8'));
 const SITE = 'https://totalmonthlypricing.com/';
 import { EXAMPLE_IDS, SCAN_EXAMPLE_IDS } from './scripts/example.mjs';
 import { scanPage, previewRedirect, SCAN_DIR } from './scan-page.mjs';
+import { execFileSync } from 'node:child_process';
+import { buildWire } from './wire/build-wire.mjs';
+// Build gate: the Wire ledger must pass its checks (sources, dates, stamps, baselines, chains, T1 prices) or nothing builds.
+try { execFileSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'scripts/check-ledger.mjs')], { stdio: 'pipe' }); }
+catch (e) { console.error(String(e.stdout || '') + String(e.stderr || '')); throw new Error('scripts/check-ledger.mjs failed: ledger.json is not buildable'); }
 export const EXAMPLE = EXAMPLE_IDS;
 const PH = `${SITE}streaming-price-history/`;
 const APP_LD = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Total Monthly Pricing', url: SITE, description: 'Tick the subscriptions you pay. A receipt prints your monthly total and what you will pay each company by age 80. Every price links its source.', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
@@ -441,4 +446,6 @@ writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[SITE, PH, ...(DATA_INDEXED ? [DATA] : [])].map((u) => `<url><loc>${u}</loc>${u === SITE ? `<lastmod>${HOME_LASTMOD}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
 writeFileSync(join(out, 'CNAME'), 'totalmonthlypricing.com'); // no trailing newline: same bytes as the committed file
 writeFileSync(join(out, '.nojekyll'), '');
+const wire = buildWire({ here, out, prices: data });
+console.log(`wire-preview: ${wire.rows} ledger rows, default share line: ${wire.R.share}`);
 console.log(`built ${out}: ${data.items.length} prices, ${groups.length} groups, as of ${asOf}`);

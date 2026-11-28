@@ -1,0 +1,150 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Total Monthly Pricing//Price Hike Wire//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Price Hike Wire: Spotify
+BEGIN:VEVENT
+UID:spotify-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Individual $11.99 to $12.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Duo $16.99 to $18.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Family $19.99 to $21.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-student-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Student $5.99 to $6.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Duo $14.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Family $16.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-individual-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Individual $10.99 to $11.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Duo $12.99 to $14.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Family $15.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-individual-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Individual $9.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-student-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Student $4.99 to $5.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

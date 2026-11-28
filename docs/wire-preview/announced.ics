@@ -1,0 +1,672 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Total Monthly Pricing//Price Hike Wire//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Price Hike Wire: announced price dates
+BEGIN:VEVENT
+UID:disney-ads-2026-09-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260924
+SUMMARY:Disney+ With ads $11.99 to $12.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Sep 20
+ 26\; announced 23 Sep 2026. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-premium-2026-09-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260924
+SUMMARY:Disney+ Premium (no ads) $18.99 to $21.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Sep 20
+ 26\; announced 23 Sep 2026. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hulu-ads-2026-09-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260924
+SUMMARY:Hulu With ads $11.99 to $12.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Sep 20
+ 26\; announced 23 Sep 2026. Source: https://help.hulu.com/article/hulu-ho
+ w-much-does-hulu-cost
+URL:https://help.hulu.com/article/hulu-how-much-does-hulu-cost
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hulu-premium-2026-09-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260924
+SUMMARY:Hulu Premium (no ads) $18.99 to $21.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Sep 20
+ 26\; announced 23 Sep 2026. Source: https://help.hulu.com/article/hulu-ho
+ w-much-does-hulu-cost
+URL:https://help.hulu.com/article/hulu-how-much-does-hulu-cost
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-one-2026-08-28@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Apple One Individual $19.95 to $21.95
+DESCRIPTION:HIKED. US list price per month. new subscribers from 28 Aug 20
+ 26\; announced 28 Aug 2026. Source: https://www.cnbc.com/2026/08/28/apple
+ -tv-one-price-hike-us.html
+URL:https://www.cnbc.com/2026/08/28/apple-tv-one-price-hike-us.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-tv-2026-08-28@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Apple TV Monthly $12.99 to $14.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 28 Aug 20
+ 26\; announced 28 Aug 2026. Source: https://www.cnbc.com/2026/08/28/apple
+ -tv-one-price-hike-us.html
+URL:https://www.cnbc.com/2026/08/28/apple-tv-one-price-hike-us.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-plus-2026-08-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260818
+DTEND;VALUE=DATE:20260819
+SUMMARY:Peacock Premium Plus $16.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Aug 20
+ 26\; announced 18 Aug 2026. Source: https://www.theverge.com/streaming/98
+ 1418/peacock-price-increase-august-2026
+URL:https://www.theverge.com/streaming/981418/peacock-price-increase-augus
+ t-2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-prem-2026-08-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260818
+DTEND;VALUE=DATE:20260819
+SUMMARY:Peacock Premium $10.99 to $12.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Aug 20
+ 26\; announced 18 Aug 2026. Source: https://www.theverge.com/streaming/98
+ 1418/peacock-price-increase-august-2026
+URL:https://www.theverge.com/streaming/981418/peacock-price-increase-augus
+ t-2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-select-2026-08-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260818
+DTEND;VALUE=DATE:20260819
+SUMMARY:Peacock Select $7.99 to $8.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Aug 20
+ 26\; announced 18 Aug 2026. Source: https://www.theverge.com/streaming/98
+ 1418/peacock-price-increase-august-2026
+URL:https://www.theverge.com/streaming/981418/peacock-price-increase-augus
+ t-2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-music-2026-07-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Apple Music Individual $10.99 to $11.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Jul 20
+ 26\; announced 17 Jul 2026. Source: https://9to5mac.com/2026/07/17/apple-
+ raises-prices-for-apple-music-and-apple-one-subscriptions/
+URL:https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and
+ -apple-one-subscriptions/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-music-family-2026-07-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Apple Music Family $16.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Jul 20
+ 26\; announced 17 Jul 2026. Source: https://9to5mac.com/2026/07/17/apple-
+ raises-prices-for-apple-music-and-apple-one-subscriptions/
+URL:https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and
+ -apple-one-subscriptions/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-music-student-2026-07-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Apple Music Student $5.99 to $6.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Jul 20
+ 26\; announced 17 Jul 2026. Source: https://9to5mac.com/2026/07/17/apple-
+ raises-prices-for-apple-music-and-apple-one-subscriptions/
+URL:https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and
+ -apple-one-subscriptions/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-one-fam-2026-07-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Apple One Family $25.95 to $27.95
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Jul 20
+ 26\; announced 17 Jul 2026. Source: https://9to5mac.com/2026/07/17/apple-
+ raises-prices-for-apple-music-and-apple-one-subscriptions/
+URL:https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and
+ -apple-one-subscriptions/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-one-premier-2026-07-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260718
+SUMMARY:Apple One Premier $37.95 to $39.95
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Jul 20
+ 26\; announced 17 Jul 2026. Source: https://9to5mac.com/2026/07/17/apple-
+ raises-prices-for-apple-music-and-apple-one-subscriptions/
+URL:https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and
+ -apple-one-subscriptions/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:psplus-ess-2026-05-20@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+SUMMARY:PlayStation Plus Essential (1 month) $9.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 20 May 20
+ 26. Source: https://www.polygon.com/playstation-plus-price-hike-may-2026-
+ extra-premium-annual-cost/
+URL:https://www.polygon.com/playstation-plus-price-hike-may-2026-extra-pre
+ mium-annual-cost/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:psplus-extra-2026-05-20@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+SUMMARY:PlayStation Plus Extra (1 month) $14.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 20 May 20
+ 26. Source: https://www.polygon.com/playstation-plus-price-hike-may-2026-
+ extra-premium-annual-cost/
+URL:https://www.polygon.com/playstation-plus-price-hike-may-2026-extra-pre
+ mium-annual-cost/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:psplus-prem-2026-05-20@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+SUMMARY:PlayStation Plus Premium (1 month) $17.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 20 May 20
+ 26. Source: https://www.polygon.com/playstation-plus-price-hike-may-2026-
+ extra-premium-annual-cost/
+URL:https://www.polygon.com/playstation-plus-price-hike-may-2026-extra-pre
+ mium-annual-cost/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gamepass-ult-2026-04-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260422
+SUMMARY:Xbox Game Pass Ultimate $29.99 to $22.99
+DESCRIPTION:CUT. US list price per month. new subscribers from 21 Apr 2026
+ \; announced 21 Apr 2026. Source: https://news.xbox.com/en-us/2026/04/21/
+ xbox-game-pass-update/
+URL:https://news.xbox.com/en-us/2026/04/21/xbox-game-pass-update/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:yt-family-2026-04-10@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:YouTube Premium Family $22.99 to $26.99
+DESCRIPTION:HIKED. US list price per month. reported 10 Apr 2026. Source: 
+ https://www.reuters.com/business/media-telecom/youtube-raises-subscriptio
+ n-prices-us-first-time-3-years-2026-04-10/
+URL:https://www.reuters.com/business/media-telecom/youtube-raises-subscrip
+ tion-prices-us-first-time-3-years-2026-04-10/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:yt-premium-2026-04-10@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:YouTube Premium Individual $13.99 to $15.99
+DESCRIPTION:HIKED. US list price per month. reported 10 Apr 2026. Source: 
+ https://www.reuters.com/business/media-telecom/youtube-raises-subscriptio
+ n-prices-us-first-time-3-years-2026-04-10/
+URL:https://www.reuters.com/business/media-telecom/youtube-raises-subscrip
+ tion-prices-us-first-time-3-years-2026-04-10/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-ads-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Standard with ads $7.99 to $8.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-prem-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Premium $24.99 to $26.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2026-03-26@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:Netflix Standard $17.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 26 Mar 20
+ 26\; announced 26 Mar 2026. Source: https://www.reuters.com/business/medi
+ a-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-
+ 26/
+URL:https://www.reuters.com/business/media-telecom/netflix-raises-subscrip
+ tion-prices-across-all-plans-us-2026-03-26/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paramount-essential-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Paramount+ Essential $7.99 to $8.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 15 Jan 20
+ 26\; announced 10 Nov 2025. Source: https://cbsi.my.salesforce-sites.com/
+ CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing
+URL:https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-
+ Are-Paramount-Plans-Changing
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paramount-premium-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Paramount+ Premium $12.99 to $13.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 15 Jan 20
+ 26\; announced 10 Nov 2025. Source: https://cbsi.my.salesforce-sites.com/
+ CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing
+URL:https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-
+ Are-Paramount-Plans-Changing
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Individual $11.99 to $12.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Duo $16.99 to $18.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Family $19.99 to $21.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-student-2026-01-15@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Spotify Premium Student $5.99 to $6.99
+DESCRIPTION:HIKED. US list price per month. announced 15 Jan 2026\; announ
+ ced 15 Jan 2026. Source: https://www.theverge.com/news/862465/spotify-pre
+ mium-us-price-increase-2026
+URL:https://www.theverge.com/news/862465/spotify-premium-us-price-increase
+ -2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-ads-2025-10-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20251021
+DTEND;VALUE=DATE:20251022
+SUMMARY:Disney+ With ads (Basic) $9.99 to $11.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
+ 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
+ /disney-plus-hulu-price-increases-october-2025-1236527241/
+URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
+ -october-2025-1236527241/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-premium-2025-10-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20251021
+DTEND;VALUE=DATE:20251022
+SUMMARY:Disney+ Premium (no ads) $15.99 to $18.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
+ 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
+ /disney-plus-hulu-price-increases-october-2025-1236527241/
+URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
+ -october-2025-1236527241/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gamepass-ult-2025-10-01@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20251001
+DTEND;VALUE=DATE:20251002
+SUMMARY:Xbox Game Pass Ultimate $19.99 to $29.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 1 Oct 202
+ 5\; announced 1 Oct 2025. Source: https://www.theverge.com/news/789424/xb
+ ox-game-pass-premium-essentials-ultimate-price-increase-changes
+URL:https://www.theverge.com/news/789424/xbox-game-pass-premium-essentials
+ -ultimate-price-increase-changes
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-tv-2025-08-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250821
+DTEND;VALUE=DATE:20250822
+SUMMARY:Apple TV Monthly $9.99 to $12.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Aug 20
+ 25. Source: https://www.theverge.com/news/763486/apple-tv-plus-streaming-
+ price-increase
+URL:https://www.theverge.com/news/763486/apple-tv-plus-streaming-price-inc
+ rease
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-ads-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Standard with ads $6.99 to $7.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-prem-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Premium $22.99 to $24.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2025-01-21@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250121
+DTEND;VALUE=DATE:20250122
+SUMMARY:Netflix Standard $15.49 to $17.99
+DESCRIPTION:HIKED. US list price per month. announced 21 Jan 2025\; announ
+ ced 21 Jan 2025. Source: https://help.netflix.com/en/node/24926
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-ads-2024-10-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20241017
+DTEND;VALUE=DATE:20241018
+SUMMARY:Disney+ With ads (Basic) $7.99 to $9.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
+ 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
+ price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
+URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
+ espn-plus-2024-1236096956/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-premium-2024-10-17@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20241017
+DTEND;VALUE=DATE:20241018
+SUMMARY:Disney+ Premium (no ads) $13.99 to $15.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
+ 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
+ price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
+URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
+ espn-plus-2024-1236096956/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Duo $14.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Family $16.99 to $19.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-individual-2024-06-03@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240603
+DTEND;VALUE=DATE:20240604
+SUMMARY:Spotify Premium Individual $10.99 to $11.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 3 Jun 202
+ 4\; announced 3 Jun 2024. Source: https://newsroom.spotify.com/2024-06-03
+ /adjusting-spotify-premium-prices-in-the-us/
+URL:https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-pric
+ es-in-the-us/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-tv-2023-10-25@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20231025
+DTEND;VALUE=DATE:20231026
+SUMMARY:Apple TV Monthly $6.99 to $9.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 25 Oct 20
+ 23. Source: https://www.cnbc.com/2023/10/25/apple-raises-price-of-apple-t
+ v-to-9point99-a-month.html
+URL:https://www.cnbc.com/2023/10/25/apple-raises-price-of-apple-tv-to-9poi
+ nt99-a-month.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-premium-2023-10-12@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20231012
+DTEND;VALUE=DATE:20231013
+SUMMARY:Disney+ Premium (no ads) $10.99 to $13.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 12 Oct 20
+ 23\; announced 9 Aug 2023. Source: https://variety.com/2023/digital/news/
+ disney-plus-price-increase-hulu-espn-plus-1235692057/
+URL:https://variety.com/2023/digital/news/disney-plus-price-increase-hulu-
+ espn-plus-1235692057/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-duo-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Duo $12.99 to $14.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-family-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Family $15.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-individual-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Individual $9.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spotify-student-2023-07-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230724
+DTEND;VALUE=DATE:20230725
+SUMMARY:Spotify Premium Student $4.99 to $5.99
+DESCRIPTION:HIKED. US list price per month. announced 24 Jul 2023\; announ
+ ced 24 Jul 2023. Source: https://newsroom.spotify.com/2023-07-24/adjustin
+ g-our-spotify-premium-prices/
+URL:https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-
+ prices/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:yt-premium-2023-07-20@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230720
+DTEND;VALUE=DATE:20230721
+SUMMARY:YouTube Premium Individual $11.99 to $13.99
+DESCRIPTION:HIKED. US list price per month. reported 20 Jul 2023. Source: 
+ https://arstechnica.com/gadgets/2023/07/youtube-premium-gets-a-2-price-in
+ crease-now-13-99-a-month/
+URL:https://arstechnica.com/gadgets/2023/07/youtube-premium-gets-a-2-price
+ -increase-now-13-99-a-month/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:disney-premium-2022-12-08@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20221208
+DTEND;VALUE=DATE:20221209
+SUMMARY:Disney+ Premium (no ads) $7.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 8 Dec 202
+ 2\; announced 10 Aug 2022. Source: https://press.disneyplus.com/news/ad-s
+ upported-disney-plus-subscription-tier-to-launch-in-us-december-8
+URL:https://press.disneyplus.com/news/ad-supported-disney-plus-subscriptio
+ n-tier-to-launch-in-us-december-8
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-music-2022-10-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20221024
+DTEND;VALUE=DATE:20221025
+SUMMARY:Apple Music Individual $9.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. reported 24 Oct 2022. Source: 
+ https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-apple
+ -music.html
+URL:https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-ap
+ ple-music.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:apple-tv-2022-10-24@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20221024
+DTEND;VALUE=DATE:20221025
+SUMMARY:Apple TV Monthly (then Apple TV+) $4.99 to $6.99
+DESCRIPTION:HIKED. US list price per month. reported 24 Oct 2022. Source: 
+ https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-apple
+ -music.html
+URL:https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-ap
+ ple-music.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:netflix-std-2022-01-14@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20220114
+DTEND;VALUE=DATE:20220115
+SUMMARY:Netflix Standard $13.99 to $15.49
+DESCRIPTION:HIKED. US list price per month. new subscribers from 14 Jan 20
+ 22\; announced 14 Jan 2022. Source: https://help.netflix.com/en/node/2492
+ 6
+URL:https://help.netflix.com/en/node/24926
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
