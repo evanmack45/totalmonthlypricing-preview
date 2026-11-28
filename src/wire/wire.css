@@ -52,6 +52,12 @@ h1{font:700 31px/1.07 var(--sans);letter-spacing:-.015em;margin:2px 0 0}
 .w-foot{font-size:14px;color:var(--muted);max-width:62ch}
 .w-foot a{display:inline-block;min-height:24px;padding:2px 0}
 
+/* Newest hikes */
+.w-new h2{font:700 20px/1.2 var(--sans);margin:0 0 4px}
+.nw-list{list-style:none;margin:0;padding:0;font:15px/1.4 var(--mono)}
+.nw{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 0;border-top:1.5px dashed var(--line);align-items:center}
+.nw-s{font-weight:700}.nw-p{color:var(--rust);text-align:right}.nw-d{color:var(--muted)}
+.nw-a{justify-self:end;display:inline-flex;align-items:center;min-height:48px;padding:0 2px;font-size:14px}
 /* Receipt */
 .receipt{position:relative;background:var(--paper);padding:16px 16px 30px;font:15px/1.45 var(--mono);box-shadow:0 2px 0 #d6ccb8,0 12px 26px rgba(40,30,10,.13);
  -webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 0 0/14px 100% repeat-x}
@@ -140,6 +146,7 @@ dialog::backdrop{background:rgba(29,27,34,.55)}
  .w-main{grid-template-columns:minmax(0,1fr) 560px;column-gap:56px;padding-top:34px;align-items:start}
  .w-intro{grid-column:1;grid-row:1}.w-ctrl{grid-column:1;grid-row:2}.w-svc{grid-column:1;grid-row:3}
  .receipt{grid-column:2;grid-row:1/span 4;font-size:17px;line-height:1.55;padding:24px 30px 40px}
+ .w-new{grid-column:1;grid-row:4}
  .w-foot{grid-column:1/-1}
  h1{font-size:60px;line-height:1.02}.lede{font-size:20px;margin-top:14px}
  .w-ctrl select,.b-ghost,.b-ink{min-height:56px;font-size:17px}
@@ -163,3 +170,7 @@ dialog::backdrop{background:rgba(29,27,34,.55)}
 .legend i{display:inline-block;width:18px;height:4px;margin-right:8px;vertical-align:middle}
 .lg-n,.s-note,.w-foot p{max-width:68ch}
 .s-note a,.lg-n a,.w-foot a{padding:5px 0}
+
+.r-how{margin-top:6px;font-size:14px}
+.r-how summary{cursor:pointer;min-height:48px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.r-how p{margin:0 0 6px;max-width:44ch;color:var(--muted)}

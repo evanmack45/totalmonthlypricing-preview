@@ -5,10 +5,39 @@
  "rule": "A row is verified only with a date plus one primary source (company page, release, or Wayback before/after of the company page) or two independent news reports. effective_date = first day new US subscribers paid, unless date_kind says otherwise.",
  "rows": [
   {
-   "id": "hulu-premium-2026-09-23",
-   "service": "Hulu",
+   "id": "disney-ads-2026-09-23",
+   "service": "Disney+",
+   "plan": "With ads",
+   "t1_id": "disney-ads",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 11.99,
+   "new_price": 12.49,
+   "effective_date": "2026-09-23",
+   "date_kind": "effective_new",
+   "announced_date": "2026-09-23",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://help.disneyplus.com/article/disneyplus-price"
+    ],
+    "news": [
+     "https://variety.com/2026/tv/news/disney-plus-hulu-price-increase-2026-1236873281/",
+     "https://www.cbsnews.com/news/disney-plus-hulu-price-increase/"
+    ]
+   },
+   "wayback": [],
+   "checked": "2026-11-28",
+   "note": "New subscribers from 23 Sep 2026. Existing subscribers on or after 21 Oct 2026 (help page).",
+   "t1_tracked": true,
+   "existing_line": "Existing subscribers pay it from 21 Oct 2026."
+  },
+  {
+   "id": "disney-premium-2026-09-23",
+   "service": "Disney+",
    "plan": "Premium (no ads)",
-   "t1_id": "hulu-premium",
+   "t1_id": "disney-premium",
    "region": "US",
    "currency": "USD",
    "per": "month",
@@ -20,7 +49,7 @@
    "stamp": "HIKED",
    "sources": {
     "primary": [
-     "https://help.hulu.com/article/hulu-how-much-does-hulu-cost"
+     "https://help.disneyplus.com/article/disneyplus-price"
     ],
     "news": [
      "https://variety.com/2026/tv/news/disney-plus-hulu-price-increase-2026-1236873281/",
@@ -30,7 +59,8 @@
    "wayback": [],
    "checked": "2026-11-28",
    "note": "New subscribers from 23 Sep 2026. Existing subscribers on or after 21 Oct 2026 (help page).",
-   "t1_tracked": true
+   "t1_tracked": true,
+   "existing_line": "Existing subscribers pay it from 21 Oct 2026."
   },
   {
    "id": "hulu-ads-2026-09-23",
@@ -61,10 +91,10 @@
    "t1_tracked": true
   },
   {
-   "id": "disney-premium-2026-09-23",
-   "service": "Disney+",
+   "id": "hulu-premium-2026-09-23",
+   "service": "Hulu",
    "plan": "Premium (no ads)",
-   "t1_id": "disney-premium",
+   "t1_id": "hulu-premium",
    "region": "US",
    "currency": "USD",
    "per": "month",
@@ -76,7 +106,7 @@
    "stamp": "HIKED",
    "sources": {
     "primary": [
-     "https://help.disneyplus.com/article/disneyplus-price"
+     "https://help.hulu.com/article/hulu-how-much-does-hulu-cost"
     ],
     "news": [
      "https://variety.com/2026/tv/news/disney-plus-hulu-price-increase-2026-1236873281/",
@@ -86,66 +116,6 @@
    "wayback": [],
    "checked": "2026-11-28",
    "note": "New subscribers from 23 Sep 2026. Existing subscribers on or after 21 Oct 2026 (help page).",
-   "t1_tracked": true
-  },
-  {
-   "id": "disney-ads-2026-09-23",
-   "service": "Disney+",
-   "plan": "With ads",
-   "t1_id": "disney-ads",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 11.99,
-   "new_price": 12.49,
-   "effective_date": "2026-09-23",
-   "date_kind": "effective_new",
-   "announced_date": "2026-09-23",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://help.disneyplus.com/article/disneyplus-price"
-    ],
-    "news": [
-     "https://variety.com/2026/tv/news/disney-plus-hulu-price-increase-2026-1236873281/",
-     "https://www.cbsnews.com/news/disney-plus-hulu-price-increase/"
-    ]
-   },
-   "wayback": [],
-   "checked": "2026-11-28",
-   "note": "New subscribers from 23 Sep 2026. Existing subscribers on or after 21 Oct 2026 (help page).",
-   "t1_tracked": true
-  },
-  {
-   "id": "apple-tv-2026-08-28",
-   "service": "Apple TV",
-   "plan": "Monthly",
-   "t1_id": "apple-tv",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 12.99,
-   "new_price": 14.99,
-   "effective_date": "2026-08-28",
-   "date_kind": "effective_new",
-   "announced_date": "2026-08-28",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260801002005/https://www.apple.com/apple-tv/",
-     "https://web.archive.org/web/20260903135609/https://www.apple.com/apple-tv/"
-    ],
-    "news": [
-     "https://www.cnbc.com/2026/08/28/apple-tv-one-price-hike-us.html",
-     "https://www.macrumors.com/2026/08/28/apple-tv-price-increase/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260801002005/https://www.apple.com/apple-tv/",
-    "https://web.archive.org/web/20260903135609/https://www.apple.com/apple-tv/"
-   ],
-   "checked": "2026-11-28",
-   "note": "New subscribers from 28 Aug 2026. Existing subscribers about one month after notice (MacRumors).",
    "t1_tracked": true
   },
   {
@@ -181,27 +151,65 @@
    "t1_tracked": true
   },
   {
-   "id": "peacock-select-2026-08-18",
-   "service": "Peacock",
-   "plan": "Select",
-   "t1_id": "peacock-select",
+   "id": "apple-tv-2026-08-28",
+   "service": "Apple TV",
+   "plan": "Monthly",
+   "t1_id": "apple-tv",
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 7.99,
-   "new_price": 8.99,
+   "old_price": 12.99,
+   "new_price": 14.99,
+   "effective_date": "2026-08-28",
+   "date_kind": "effective_new",
+   "announced_date": "2026-08-28",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260801002005/https://www.apple.com/apple-tv/",
+     "https://web.archive.org/web/20260903135609/https://www.apple.com/apple-tv/"
+    ],
+    "news": [
+     "https://www.cnbc.com/2026/08/28/apple-tv-one-price-hike-us.html",
+     "https://www.macrumors.com/2026/08/28/apple-tv-price-increase/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260801002005/https://www.apple.com/apple-tv/",
+    "https://web.archive.org/web/20260903135609/https://www.apple.com/apple-tv/"
+   ],
+   "checked": "2026-11-28",
+   "note": "New subscribers from 28 Aug 2026. Existing subscribers about one month after notice (MacRumors).",
+   "t1_tracked": true
+  },
+  {
+   "id": "peacock-plus-2026-08-18",
+   "service": "Peacock",
+   "plan": "Premium Plus",
+   "t1_id": "peacock-plus",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 16.99,
+   "new_price": 19.99,
    "effective_date": "2026-08-18",
    "date_kind": "effective_new",
    "announced_date": "2026-08-18",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+    ],
     "news": [
      "https://www.theverge.com/streaming/981418/peacock-price-increase-august-2026",
      "https://www.mediaplaynews.com/peacock-raises-subscription-pricing-for-fourth-time-in-four-years/"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+   ],
    "checked": "2026-11-28",
    "note": "New and returning subscribers from 18 Aug 2026. Existing monthly subscribers on their next bill on or after 17 Sep 2026.",
    "t1_tracked": true
@@ -221,167 +229,54 @@
    "announced_date": "2026-08-18",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+    ],
     "news": [
      "https://www.theverge.com/streaming/981418/peacock-price-increase-august-2026",
      "https://www.mediaplaynews.com/peacock-raises-subscription-pricing-for-fourth-time-in-four-years/"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+   ],
    "checked": "2026-11-28",
    "note": "New and returning subscribers from 18 Aug 2026. Existing monthly subscribers on their next bill on or after 17 Sep 2026.",
    "t1_tracked": true
   },
   {
-   "id": "peacock-plus-2026-08-18",
+   "id": "peacock-select-2026-08-18",
    "service": "Peacock",
-   "plan": "Premium Plus",
-   "t1_id": "peacock-plus",
+   "plan": "Select",
+   "t1_id": "peacock-select",
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 16.99,
-   "new_price": 19.99,
+   "old_price": 7.99,
+   "new_price": 8.99,
    "effective_date": "2026-08-18",
    "date_kind": "effective_new",
    "announced_date": "2026-08-18",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+    ],
     "news": [
      "https://www.theverge.com/streaming/981418/peacock-price-increase-august-2026",
      "https://www.mediaplaynews.com/peacock-raises-subscription-pricing-for-fourth-time-in-four-years/"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20260801085845/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20260828233735/https://www.peacocktv.com/"
+   ],
    "checked": "2026-11-28",
    "note": "New and returning subscribers from 18 Aug 2026. Existing monthly subscribers on their next bill on or after 17 Sep 2026.",
    "t1_tracked": true
-  },
-  {
-   "id": "apple-one-premier-2026-07-17",
-   "service": "Apple One",
-   "plan": "Premier",
-   "t1_tracked": false,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 37.95,
-   "new_price": 39.95,
-   "effective_date": "2026-07-17",
-   "date_kind": "effective_new",
-   "announced_date": "2026-07-17",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
-     "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
-    ],
-    "news": [
-     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
-     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
-    "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
-   ],
-   "checked": "2026-11-28",
-   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-one."
-  },
-  {
-   "id": "apple-one-fam-2026-07-17",
-   "service": "Apple One",
-   "plan": "Family",
-   "t1_id": "apple-one-fam",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 25.95,
-   "new_price": 27.95,
-   "effective_date": "2026-07-17",
-   "date_kind": "effective_new",
-   "announced_date": "2026-07-17",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
-     "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
-    ],
-    "news": [
-     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
-     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
-    "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
-   ],
-   "checked": "2026-11-28",
-   "t1_tracked": true,
-   "note": ""
-  },
-  {
-   "id": "apple-music-student-2026-07-17",
-   "service": "Apple Music",
-   "plan": "Student",
-   "t1_tracked": false,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 5.99,
-   "new_price": 6.99,
-   "effective_date": "2026-07-17",
-   "date_kind": "effective_new",
-   "announced_date": "2026-07-17",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
-     "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
-    ],
-    "news": [
-     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
-     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
-    "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
-   ],
-   "checked": "2026-11-28",
-   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-music."
-  },
-  {
-   "id": "apple-music-family-2026-07-17",
-   "service": "Apple Music",
-   "plan": "Family",
-   "t1_tracked": false,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 16.99,
-   "new_price": 19.99,
-   "effective_date": "2026-07-17",
-   "date_kind": "effective_new",
-   "announced_date": "2026-07-17",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
-     "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
-    ],
-    "news": [
-     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
-     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
-    "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
-   ],
-   "checked": "2026-11-28",
-   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-music."
   },
   {
    "id": "apple-music-2026-07-17",
@@ -417,15 +312,140 @@
    "note": ""
   },
   {
-   "id": "psplus-prem-2026-05-20",
-   "service": "PlayStation Plus",
-   "plan": "Premium (1 month)",
-   "t1_id": "psplus-prem",
+   "id": "apple-music-family-2026-07-17",
+   "service": "Apple Music",
+   "plan": "Family",
+   "t1_tracked": false,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 17.99,
+   "old_price": 16.99,
    "new_price": 19.99,
+   "effective_date": "2026-07-17",
+   "date_kind": "effective_new",
+   "announced_date": "2026-07-17",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
+     "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
+    ],
+    "news": [
+     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
+     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
+    "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-music."
+  },
+  {
+   "id": "apple-music-student-2026-07-17",
+   "service": "Apple Music",
+   "plan": "Student",
+   "t1_tracked": false,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 5.99,
+   "new_price": 6.99,
+   "effective_date": "2026-07-17",
+   "date_kind": "effective_new",
+   "announced_date": "2026-07-17",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
+     "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
+    ],
+    "news": [
+     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
+     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-music/",
+    "https://web.archive.org/web/20260801001822/https://www.apple.com/apple-music/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-music."
+  },
+  {
+   "id": "apple-one-fam-2026-07-17",
+   "service": "Apple One",
+   "plan": "Family",
+   "t1_id": "apple-one-fam",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 25.95,
+   "new_price": 27.95,
+   "effective_date": "2026-07-17",
+   "date_kind": "effective_new",
+   "announced_date": "2026-07-17",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
+     "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
+    ],
+    "news": [
+     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
+     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
+    "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
+   ],
+   "checked": "2026-11-28",
+   "t1_tracked": true,
+   "note": ""
+  },
+  {
+   "id": "apple-one-premier-2026-07-17",
+   "service": "Apple One",
+   "plan": "Premier",
+   "t1_tracked": false,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 37.95,
+   "new_price": 39.95,
+   "effective_date": "2026-07-17",
+   "date_kind": "effective_new",
+   "announced_date": "2026-07-17",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
+     "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
+    ],
+    "news": [
+     "https://9to5mac.com/2026/07/17/apple-raises-prices-for-apple-music-and-apple-one-subscriptions/",
+     "https://deadline.com/2026/07/apple-increases-prices-music-one-subscriptions-1236997295/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260701031638/https://www.apple.com/apple-one/",
+    "https://web.archive.org/web/20260801002303/https://www.apple.com/apple-one/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Wayback 1 Jul vs 1 Aug 2026 on apple.com/apple-one."
+  },
+  {
+   "id": "psplus-ess-2026-05-20",
+   "service": "PlayStation Plus",
+   "plan": "Essential (1 month)",
+   "t1_id": "psplus-ess",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 9.99,
+   "new_price": 10.99,
    "effective_date": "2026-05-20",
    "date_kind": "effective_new",
    "stamp": "HIKED",
@@ -473,15 +493,15 @@
    "t1_tracked": true
   },
   {
-   "id": "psplus-ess-2026-05-20",
+   "id": "psplus-prem-2026-05-20",
    "service": "PlayStation Plus",
-   "plan": "Essential (1 month)",
-   "t1_id": "psplus-ess",
+   "plan": "Premium (1 month)",
+   "t1_id": "psplus-prem",
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 9.99,
-   "new_price": 10.99,
+   "old_price": 17.99,
+   "new_price": 19.99,
    "effective_date": "2026-05-20",
    "date_kind": "effective_new",
    "stamp": "HIKED",
@@ -531,6 +551,39 @@
    "t1_tracked": true
   },
   {
+   "id": "yt-family-2026-04-10",
+   "service": "YouTube Premium",
+   "plan": "Family",
+   "t1_id": "yt-family",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 22.99,
+   "new_price": 26.99,
+   "effective_date": "2026-04-10",
+   "date_kind": "reported",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260401002334/https://www.youtube.com/premium",
+     "https://web.archive.org/web/20260501005845/https://www.youtube.com/premium"
+    ],
+    "news": [
+     "https://www.reuters.com/business/media-telecom/youtube-raises-subscription-prices-us-first-time-3-years-2026-04-10/",
+     "https://techcrunch.com/2026/04/10/youtube-premium-youtube-music-subscription-price-increase/",
+     "https://www.theverge.com/streaming/909698/youtube-premium-price-hike-us"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260401002334/https://www.youtube.com/premium",
+    "https://web.archive.org/web/20260501005845/https://www.youtube.com/premium",
+    "https://web.archive.org/web/20260411130423/https://www.reuters.com/business/media-telecom/youtube-raises-subscription-prices-us-first-time-3-years-2026-04-10/?link_source=ta_bluesky_link&taid=69d9603452689200014166e2"
+   ],
+   "checked": "2026-11-28",
+   "note": "Date is the day Reuters and TechCrunch reported the new prices (10 Apr 2026). Wayback pair 1 Apr vs 1 May. Existing subscribers paid it from their June 2026 billing date (9to5Google, 5 Jun 2026: \"June 7 bill\").",
+   "t1_tracked": true
+  },
+  {
    "id": "yt-premium-2026-04-10",
    "service": "YouTube Premium",
    "plan": "Individual",
@@ -564,36 +617,70 @@
    "t1_tracked": true
   },
   {
-   "id": "yt-family-2026-04-10",
-   "service": "YouTube Premium",
-   "plan": "Family",
-   "t1_id": "yt-family",
+   "id": "netflix-ads-2026-03-26",
+   "service": "Netflix",
+   "plan": "Standard with ads",
+   "t1_id": "netflix-ads",
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 22.99,
-   "new_price": 26.99,
-   "effective_date": "2026-04-10",
-   "date_kind": "reported",
+   "old_price": 7.99,
+   "new_price": 8.99,
+   "effective_date": "2026-03-26",
+   "date_kind": "effective_new",
+   "announced_date": "2026-03-26",
    "stamp": "HIKED",
    "sources": {
     "primary": [
-     "https://web.archive.org/web/20260401002334/https://www.youtube.com/premium",
-     "https://web.archive.org/web/20260501005845/https://www.youtube.com/premium"
+     "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
+     "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926"
     ],
     "news": [
-     "https://www.reuters.com/business/media-telecom/youtube-raises-subscription-prices-us-first-time-3-years-2026-04-10/",
-     "https://techcrunch.com/2026/04/10/youtube-premium-youtube-music-subscription-price-increase/",
-     "https://www.theverge.com/streaming/909698/youtube-premium-price-hike-us"
+     "https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/",
+     "https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/"
     ]
    },
    "wayback": [
-    "https://web.archive.org/web/20260401002334/https://www.youtube.com/premium",
-    "https://web.archive.org/web/20260501005845/https://www.youtube.com/premium",
-    "https://web.archive.org/web/20260411130423/https://www.reuters.com/business/media-telecom/youtube-raises-subscription-prices-us-first-time-3-years-2026-04-10/?link_source=ta_bluesky_link&taid=69d9603452689200014166e2"
+    "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"
    ],
    "checked": "2026-11-28",
-   "note": "Date is the day Reuters and TechCrunch reported the new prices (10 Apr 2026). Wayback pair 1 Apr vs 1 May. Existing subscribers paid it from their June 2026 billing date (9to5Google, 5 Jun 2026: \"June 7 bill\").",
+   "note": "New members from 26 Mar 2026. Existing members over the following months after an email a month ahead (MacRumors).",
+   "t1_tracked": true,
+   "existing_line": "Existing members pay it over the following months."
+  },
+  {
+   "id": "netflix-prem-2026-03-26",
+   "service": "Netflix",
+   "plan": "Premium",
+   "t1_id": "netflix-prem",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 24.99,
+   "new_price": 26.99,
+   "effective_date": "2026-03-26",
+   "date_kind": "effective_new",
+   "announced_date": "2026-03-26",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
+     "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926"
+    ],
+    "news": [
+     "https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/",
+     "https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"
+   ],
+   "checked": "2026-11-28",
+   "note": "New members from 26 Mar 2026. Existing members over the following months after an email a month ahead (MacRumors).",
    "t1_tracked": true
   },
   {
@@ -630,81 +717,112 @@
    "t1_tracked": true
   },
   {
-   "id": "netflix-prem-2026-03-26",
-   "service": "Netflix",
-   "plan": "Premium",
-   "t1_id": "netflix-prem",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 24.99,
-   "new_price": 26.99,
-   "effective_date": "2026-03-26",
-   "date_kind": "effective_new",
-   "announced_date": "2026-03-26",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
-     "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926"
-    ],
-    "news": [
-     "https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/",
-     "https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"
-   ],
-   "checked": "2026-11-28",
-   "note": "New members from 26 Mar 2026. Existing members over the following months after an email a month ahead (MacRumors).",
-   "t1_tracked": true
-  },
-  {
-   "id": "netflix-ads-2026-03-26",
-   "service": "Netflix",
-   "plan": "Standard with ads",
-   "t1_id": "netflix-ads",
+   "id": "paramount-essential-2026-01-15",
+   "service": "Paramount+",
+   "plan": "Essential",
    "region": "US",
    "currency": "USD",
    "per": "month",
    "old_price": 7.99,
    "new_price": 8.99,
-   "effective_date": "2026-03-26",
+   "effective_date": "2026-01-15",
    "date_kind": "effective_new",
-   "announced_date": "2026-03-26",
    "stamp": "HIKED",
    "sources": {
     "primary": [
-     "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
-     "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926"
+     "https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing",
+     "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
+     "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
     ],
     "news": [
-     "https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/",
-     "https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/"
+     "https://www.theverge.com/news/818019/paramount-plus-price-increase-us-2026",
+     "https://deadline.com/2025/11/paramount-plus-price-hike-ufc-ceo-david-ellison-1236613301/"
     ]
    },
    "wayback": [
-    "https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"
+    "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
+    "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
    ],
    "checked": "2026-11-28",
-   "note": "New members from 26 Mar 2026. Existing members over the following months after an email a month ahead (MacRumors).",
-   "t1_tracked": true
+   "note": "Announced 10 Nov 2025 with Paramount earnings (The Verge, Deadline). Paramount help article: \"On January 15, 2026, Paramount+ plan prices changed for all new subscribers.\" Not a T1 plan yet.",
+   "t1_tracked": false,
+   "announced_date": "2025-11-10"
   },
   {
-   "id": "spotify-student-2026-01-15",
+   "id": "paramount-premium-2026-01-15",
+   "service": "Paramount+",
+   "plan": "Premium",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 12.99,
+   "new_price": 13.99,
+   "effective_date": "2026-01-15",
+   "date_kind": "effective_new",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing",
+     "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
+     "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
+    ],
+    "news": [
+     "https://www.theverge.com/news/818019/paramount-plus-price-increase-us-2026",
+     "https://deadline.com/2025/11/paramount-plus-price-hike-ufc-ceo-david-ellison-1236613301/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
+    "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Announced 10 Nov 2025 with Paramount earnings (The Verge, Deadline). Paramount help article: \"On January 15, 2026, Paramount+ plan prices changed for all new subscribers.\" Not a T1 plan yet.",
+   "t1_tracked": false,
+   "announced_date": "2025-11-10"
+  },
+  {
+   "id": "spotify-2026-01-15",
    "service": "Spotify",
-   "plan": "Premium Student",
+   "plan": "Premium Individual",
+   "t1_id": "spotify",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 11.99,
+   "new_price": 12.99,
+   "effective_date": "2026-01-15",
+   "date_kind": "announced",
+   "announced_date": "2026-01-15",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20260102055634/https://www.spotify.com/us/premium/",
+     "https://web.archive.org/web/20260301141332/https://www.spotify.com/us/premium/"
+    ],
+    "news": [
+     "https://www.theverge.com/news/862465/spotify-premium-us-price-increase-2026",
+     "https://www.hollywoodreporter.com/business/digital/spotify-reveals-price-hikes-for-premium-subscribers-in-february-1236474817/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20260102055634/https://www.spotify.com/us/premium/",
+    "https://web.archive.org/web/20260301141332/https://www.spotify.com/us/premium/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Announced 15 Jan 2026. Existing subscribers pay the new price from their February 2026 billing date. The first day new subscribers paid it is not pinned (snapshots 2 Jan and 1 Mar).",
+   "t1_tracked": true,
+   "existing_line": "Existing subscribers pay it from their February 2026 billing date."
+  },
+  {
+   "id": "spotify-duo-2026-01-15",
+   "service": "Spotify",
+   "plan": "Premium Duo",
    "t1_tracked": false,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 5.99,
-   "new_price": 6.99,
+   "old_price": 16.99,
+   "new_price": 18.99,
    "effective_date": "2026-01-15",
    "date_kind": "announced",
    "announced_date": "2026-01-15",
@@ -758,15 +876,15 @@
    "note": "Announced 15 Jan 2026. Existing subscribers pay it from their February 2026 billing date."
   },
   {
-   "id": "spotify-duo-2026-01-15",
+   "id": "spotify-student-2026-01-15",
    "service": "Spotify",
-   "plan": "Premium Duo",
+   "plan": "Premium Student",
    "t1_tracked": false,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 16.99,
-   "new_price": 18.99,
+   "old_price": 5.99,
+   "new_price": 6.99,
    "effective_date": "2026-01-15",
    "date_kind": "announced",
    "announced_date": "2026-01-15",
@@ -789,100 +907,32 @@
    "note": "Announced 15 Jan 2026. Existing subscribers pay it from their February 2026 billing date."
   },
   {
-   "id": "spotify-2026-01-15",
-   "service": "Spotify",
-   "plan": "Premium Individual",
-   "t1_id": "spotify",
+   "id": "disney-ads-2025-10-21",
+   "service": "Disney+",
+   "plan": "With ads (Basic)",
+   "t1_id": "disney-ads",
+   "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 11.99,
-   "new_price": 12.99,
-   "effective_date": "2026-01-15",
-   "date_kind": "announced",
-   "announced_date": "2026-01-15",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://web.archive.org/web/20260102055634/https://www.spotify.com/us/premium/",
-     "https://web.archive.org/web/20260301141332/https://www.spotify.com/us/premium/"
-    ],
-    "news": [
-     "https://www.theverge.com/news/862465/spotify-premium-us-price-increase-2026",
-     "https://www.hollywoodreporter.com/business/digital/spotify-reveals-price-hikes-for-premium-subscribers-in-february-1236474817/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260102055634/https://www.spotify.com/us/premium/",
-    "https://web.archive.org/web/20260301141332/https://www.spotify.com/us/premium/"
-   ],
-   "checked": "2026-11-28",
-   "note": "Announced 15 Jan 2026. Existing subscribers pay the new price from their February 2026 billing date. The first day new subscribers paid it is not pinned (snapshots 2 Jan and 1 Mar).",
-   "t1_tracked": true
-  },
-  {
-   "id": "paramount-premium-2026-01-15",
-   "service": "Paramount+",
-   "plan": "Premium",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 12.99,
-   "new_price": 13.99,
-   "effective_date": "2026-01-15",
+   "old_price": 9.99,
+   "new_price": 11.99,
+   "effective_date": "2025-10-21",
    "date_kind": "effective_new",
+   "announced_date": "2025-09-23",
    "stamp": "HIKED",
    "sources": {
     "primary": [
-     "https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing",
-     "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
-     "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
+     "https://help.disneyplus.com/article/disneyplus-price"
     ],
     "news": [
-     "https://www.theverge.com/news/818019/paramount-plus-price-increase-us-2026",
-     "https://deadline.com/2025/11/paramount-plus-price-hike-ufc-ceo-david-ellison-1236613301/"
+     "https://variety.com/2025/digital/news/disney-plus-hulu-price-increases-october-2025-1236527241/",
+     "https://www.cnbc.com/2025/09/23/disney-plus-new-pricing-streaming-kimmel.html"
     ]
    },
-   "wayback": [
-    "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
-    "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
-   ],
+   "wayback": [],
    "checked": "2026-11-28",
-   "note": "Announced 10 Nov 2025 with Paramount earnings (The Verge, Deadline). Paramount help article: \"On January 15, 2026, Paramount+ plan prices changed for all new subscribers.\" Not a T1 plan yet.",
-   "t1_tracked": false,
-   "announced_date": "2025-11-10"
-  },
-  {
-   "id": "paramount-essential-2026-01-15",
-   "service": "Paramount+",
-   "plan": "Essential",
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 7.99,
-   "new_price": 8.99,
-   "effective_date": "2026-01-15",
-   "date_kind": "effective_new",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://cbsi.my.salesforce-sites.com/CBSi/articles/en_US/Knowledge/PD-Are-Paramount-Plans-Changing",
-     "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
-     "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
-    ],
-    "news": [
-     "https://www.theverge.com/news/818019/paramount-plus-price-increase-us-2026",
-     "https://deadline.com/2025/11/paramount-plus-price-hike-ufc-ceo-david-ellison-1236613301/"
-    ]
-   },
-   "wayback": [
-    "https://web.archive.org/web/20260101015432/https://www.paramountplus.com/",
-    "https://web.archive.org/web/20260201003401/https://www.paramountplus.com/"
-   ],
-   "checked": "2026-11-28",
-   "note": "Announced 10 Nov 2025 with Paramount earnings (The Verge, Deadline). Paramount help article: \"On January 15, 2026, Paramount+ plan prices changed for all new subscribers.\" Not a T1 plan yet.",
-   "t1_tracked": false,
-   "announced_date": "2025-11-10"
+   "note": "Announced 23 Sep 2025. Effective 21 Oct 2025."
   },
   {
    "id": "disney-premium-2025-10-21",
@@ -900,33 +950,9 @@
    "announced_date": "2025-09-23",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
-    "news": [
-     "https://variety.com/2025/digital/news/disney-plus-hulu-price-increases-october-2025-1236527241/",
-     "https://www.cnbc.com/2025/09/23/disney-plus-new-pricing-streaming-kimmel.html"
-    ]
-   },
-   "wayback": [],
-   "checked": "2026-11-28",
-   "note": "Announced 23 Sep 2025. Effective 21 Oct 2025."
-  },
-  {
-   "id": "disney-ads-2025-10-21",
-   "service": "Disney+",
-   "plan": "With ads (Basic)",
-   "t1_id": "disney-ads",
-   "t1_tracked": true,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 9.99,
-   "new_price": 11.99,
-   "effective_date": "2025-10-21",
-   "date_kind": "effective_new",
-   "announced_date": "2025-09-23",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [],
+    "primary": [
+     "https://help.disneyplus.com/article/disneyplus-price"
+    ],
     "news": [
      "https://variety.com/2025/digital/news/disney-plus-hulu-price-increases-october-2025-1236527241/",
      "https://www.cnbc.com/2025/09/23/disney-plus-new-pricing-streaming-kimmel.html"
@@ -980,80 +1006,86 @@
    "date_kind": "effective_new",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20250815231827/https://www.apple.com/apple-tv-plus/",
+     "https://web.archive.org/web/20250904233917/https://www.apple.com/apple-tv-plus/"
+    ],
     "news": [
      "https://www.theverge.com/news/763486/apple-tv-plus-streaming-price-increase",
      "https://arstechnica.com/culture/2025/08/after-successes-like-severance-and-the-studio-apple-tv-gets-a-price-hike/",
      "https://daringfireball.net/linked/2025/08/21/apple-tv-plus-price-increase"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20250815231827/https://www.apple.com/apple-tv-plus/",
+    "https://web.archive.org/web/20250904233917/https://www.apple.com/apple-tv-plus/"
+   ],
    "checked": "2026-11-28",
    "note": "New subscribers from 21 Aug 2025. The annual plan stayed $99."
   },
   {
-   "id": "netflix-std-2025-01-21",
-   "service": "Netflix",
-   "plan": "Standard",
-   "t1_id": "netflix-std",
-   "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 15.49,
-   "new_price": 17.99,
-   "effective_date": "2025-01-21",
-   "date_kind": "announced",
-   "announced_date": "2025-01-21",
    "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-plus-2025-07-23",
+   "service": "Peacock",
+   "plan": "Premium Plus",
+   "t1_id": "peacock-plus",
+   "old_price": 13.99,
+   "new_price": 16.99,
+   "effective_date": "2025-07-23",
+   "announced_date": "2025-07-17",
    "sources": {
     "primary": [
-     "https://help.netflix.com/en/node/24926"
+     "https://web.archive.org/web/20250716010715/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20250802012246/https://www.peacocktv.com/"
     ],
     "news": [
-     "https://www.cnbc.com/2025/01/21/netflix-raises-prices.html",
-     "https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/",
-     "https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/"
+     "https://www.latimes.com/entertainment-arts/business/story/2025-07-17/peacock-raises-fees-3-dollars-a-month",
+     "https://www.cbsnews.com/news/peacock-price-hike-july-2025-streaming-subscription-costs-rise/"
     ]
    },
    "wayback": [
-    "https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926"
+    "https://web.archive.org/web/20250716010715/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20250802012246/https://www.peacocktv.com/"
    ],
-   "checked": "2026-11-28",
-   "note": "Announced in the 21 Jan 2025 shareholder letter (\"adjusting prices today\"), and 9to5Mac wrote \"Starting today\". Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025."
+   "note": "Announced 17 Jul 2025. New and returning subscribers from 23 Jul 2025. Existing subscribers on or after 22 Aug 2025."
   },
   {
-   "id": "netflix-prem-2025-01-21",
-   "service": "Netflix",
-   "plan": "Premium",
-   "t1_id": "netflix-prem",
-   "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 22.99,
-   "new_price": 24.99,
-   "effective_date": "2025-01-21",
-   "date_kind": "announced",
-   "announced_date": "2025-01-21",
    "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-prem-2025-07-23",
+   "service": "Peacock",
+   "plan": "Premium",
+   "t1_id": "peacock-prem",
+   "old_price": 7.99,
+   "new_price": 10.99,
+   "effective_date": "2025-07-23",
+   "announced_date": "2025-07-17",
    "sources": {
     "primary": [
-     "https://help.netflix.com/en/node/24926"
+     "https://web.archive.org/web/20250716010715/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20250802012246/https://www.peacocktv.com/"
     ],
     "news": [
-     "https://www.cnbc.com/2025/01/21/netflix-raises-prices.html",
-     "https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/",
-     "https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/"
+     "https://www.latimes.com/entertainment-arts/business/story/2025-07-17/peacock-raises-fees-3-dollars-a-month",
+     "https://www.cbsnews.com/news/peacock-price-hike-july-2025-streaming-subscription-costs-rise/"
     ]
    },
    "wayback": [
-    "https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926",
-    "https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926"
+    "https://web.archive.org/web/20250716010715/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20250802012246/https://www.peacocktv.com/"
    ],
-   "checked": "2026-11-28",
-   "note": "Announced in the 21 Jan 2025 shareholder letter (\"adjusting prices today\"), and 9to5Mac wrote \"Starting today\". Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025 (the page shows all three plans)."
+   "note": "Announced 17 Jul 2025. New and returning subscribers from 23 Jul 2025. Existing subscribers on or after 22 Aug 2025."
   },
   {
    "id": "netflix-ads-2025-01-21",
@@ -1088,30 +1120,68 @@
    "note": "Announced in the 21 Jan 2025 shareholder letter (\"adjusting prices today\"), and 9to5Mac wrote \"Starting today\". Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025 (the page shows all three plans)."
   },
   {
-   "id": "disney-premium-2024-10-17",
-   "service": "Disney+",
-   "plan": "Premium (no ads)",
-   "t1_id": "disney-premium",
+   "id": "netflix-prem-2025-01-21",
+   "service": "Netflix",
+   "plan": "Premium",
+   "t1_id": "netflix-prem",
    "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 13.99,
-   "new_price": 15.99,
-   "effective_date": "2024-10-17",
-   "date_kind": "effective_new",
-   "announced_date": "2024-08-06",
+   "old_price": 22.99,
+   "new_price": 24.99,
+   "effective_date": "2025-01-21",
+   "date_kind": "announced",
+   "announced_date": "2025-01-21",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://help.netflix.com/en/node/24926"
+    ],
     "news": [
-     "https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-espn-plus-2024-1236096956/",
-     "https://9to5mac.com/2024/08/06/disney-plus-hulu-price-increase/"
+     "https://www.cnbc.com/2025/01/21/netflix-raises-prices.html",
+     "https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/",
+     "https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926"
+   ],
    "checked": "2026-11-28",
-   "note": "Announced 6 Aug 2024. Effective 17 Oct 2024."
+   "note": "Announced in the 21 Jan 2025 shareholder letter (\"adjusting prices today\"), and 9to5Mac wrote \"Starting today\". Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025 (the page shows all three plans)."
+  },
+  {
+   "id": "netflix-std-2025-01-21",
+   "service": "Netflix",
+   "plan": "Standard",
+   "t1_id": "netflix-std",
+   "t1_tracked": true,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 15.49,
+   "new_price": 17.99,
+   "effective_date": "2025-01-21",
+   "date_kind": "announced",
+   "announced_date": "2025-01-21",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://help.netflix.com/en/node/24926"
+    ],
+    "news": [
+     "https://www.cnbc.com/2025/01/21/netflix-raises-prices.html",
+     "https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/",
+     "https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926",
+    "https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926"
+   ],
+   "checked": "2026-11-28",
+   "note": "Announced in the 21 Jan 2025 shareholder letter (\"adjusting prices today\"), and 9to5Mac wrote \"Starting today\". Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025."
   },
   {
    "id": "disney-ads-2024-10-17",
@@ -1129,27 +1199,126 @@
    "announced_date": "2024-08-06",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://thewaltdisneycompany.com/news/disney-streaming-playlists/",
+     "https://press.disneyplus.com/disney-plus-to-introduce-continuous-playlists-in-us-subscription-offerings"
+    ],
     "news": [
      "https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-espn-plus-2024-1236096956/",
      "https://9to5mac.com/2024/08/06/disney-plus-hulu-price-increase/"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20241001001733/https://www.disneyplus.com/"
+   ],
    "checked": "2026-11-28",
    "note": "Announced 6 Aug 2024. Effective 17 Oct 2024."
   },
   {
-   "id": "spotify-individual-2024-06-03",
-   "service": "Spotify",
-   "plan": "Premium Individual",
-   "t1_id": "spotify",
+   "id": "disney-premium-2024-10-17",
+   "service": "Disney+",
+   "plan": "Premium (no ads)",
+   "t1_id": "disney-premium",
    "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 10.99,
-   "new_price": 11.99,
+   "old_price": 13.99,
+   "new_price": 15.99,
+   "effective_date": "2024-10-17",
+   "date_kind": "effective_new",
+   "announced_date": "2024-08-06",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://thewaltdisneycompany.com/news/disney-streaming-playlists/",
+     "https://press.disneyplus.com/disney-plus-to-introduce-continuous-playlists-in-us-subscription-offerings"
+    ],
+    "news": [
+     "https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-espn-plus-2024-1236096956/",
+     "https://9to5mac.com/2024/08/06/disney-plus-hulu-price-increase/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20241001001733/https://www.disneyplus.com/"
+   ],
+   "checked": "2026-11-28",
+   "note": "Announced 6 Aug 2024. Effective 17 Oct 2024."
+  },
+  {
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-plus-2024-07-18",
+   "service": "Peacock",
+   "plan": "Premium Plus",
+   "t1_id": "peacock-plus",
+   "old_price": 11.99,
+   "new_price": 13.99,
+   "effective_date": "2024-07-18",
+   "announced_date": "2024-04-29",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20240710233137/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20240725234043/https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnbc.com/2024/04/29/peacock-streaming-subscription-prices-to-increase-before-summer-olympics.html",
+     "https://www.nbcnews.com/business/consumer/peacock-raising-prices-how-much-why-summer-olympics-rcna149872"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20240710233137/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20240725234043/https://www.peacocktv.com/"
+   ],
+   "note": "Announced 29 Apr 2024. New subscribers from 18 Jul 2024. Existing subscribers on or after 17 Aug 2024."
+  },
+  {
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-prem-2024-07-18",
+   "service": "Peacock",
+   "plan": "Premium",
+   "t1_id": "peacock-prem",
+   "old_price": 5.99,
+   "new_price": 7.99,
+   "effective_date": "2024-07-18",
+   "announced_date": "2024-04-29",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20240710233137/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20240725234043/https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnbc.com/2024/04/29/peacock-streaming-subscription-prices-to-increase-before-summer-olympics.html",
+     "https://www.nbcnews.com/business/consumer/peacock-raising-prices-how-much-why-summer-olympics-rcna149872"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20240710233137/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20240725234043/https://www.peacocktv.com/"
+   ],
+   "note": "Announced 29 Apr 2024. New subscribers from 18 Jul 2024. Existing subscribers on or after 17 Aug 2024."
+  },
+  {
+   "id": "spotify-duo-2024-06-03",
+   "service": "Spotify",
+   "plan": "Premium Duo",
+   "t1_tracked": false,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 14.99,
+   "new_price": 16.99,
    "effective_date": "2024-06-03",
    "date_kind": "effective_new",
    "announced_date": "2024-06-03",
@@ -1193,15 +1362,16 @@
    "note": "New subscribers from 3 Jun 2024. Existing subscribers from their July 2024 billing date (TechCrunch). Reuters (3 Jun 2024) gave the old prices. Student stayed $5.99."
   },
   {
-   "id": "spotify-duo-2024-06-03",
+   "id": "spotify-individual-2024-06-03",
    "service": "Spotify",
-   "plan": "Premium Duo",
-   "t1_tracked": false,
+   "plan": "Premium Individual",
+   "t1_id": "spotify",
+   "t1_tracked": true,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 14.99,
-   "new_price": 16.99,
+   "old_price": 10.99,
+   "new_price": 11.99,
    "effective_date": "2024-06-03",
    "date_kind": "effective_new",
    "announced_date": "2024-06-03",
@@ -1233,13 +1403,19 @@
    "date_kind": "effective_new",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20231020173811/https://www.apple.com/apple-tv-plus/",
+     "https://web.archive.org/web/20231101224530/https://www.apple.com/apple-tv-plus/"
+    ],
     "news": [
      "https://www.cnbc.com/2023/10/25/apple-raises-price-of-apple-tv-to-9point99-a-month.html",
      "https://www.theverge.com/2023/10/25/23931577/apple-tv-plus-news-arcade-one-subscription-price-increase"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20231020173811/https://www.apple.com/apple-tv-plus/",
+    "https://web.archive.org/web/20231101224530/https://www.apple.com/apple-tv-plus/"
+   ],
    "checked": "2026-11-28",
    "note": "New subscribers from 25 Oct 2023. Existing subscribers about 30 days later."
   },
@@ -1259,26 +1435,58 @@
    "announced_date": "2023-08-09",
    "stamp": "HIKED",
    "sources": {
-    "primary": [],
+    "primary": [
+     "https://web.archive.org/web/20231001001418/https://www.disneyplus.com/",
+     "https://web.archive.org/web/20231101030505/https://www.disneyplus.com/"
+    ],
     "news": [
      "https://variety.com/2023/digital/news/disney-plus-price-increase-hulu-espn-plus-1235692057/",
      "https://www.cnbc.com/2023/08/09/disney-to-raise-disney-price-for-ad-free-plan-in-september.html"
     ]
    },
-   "wayback": [],
+   "wayback": [
+    "https://web.archive.org/web/20231001001418/https://www.disneyplus.com/",
+    "https://web.archive.org/web/20231101030505/https://www.disneyplus.com/"
+   ],
    "checked": "2026-11-28",
    "note": "Announced 9 Aug 2023. Effective 12 Oct 2023."
   },
   {
-   "id": "spotify-student-2023-07-24",
+   "id": "spotify-duo-2023-07-24",
    "service": "Spotify",
-   "plan": "Premium Student",
+   "plan": "Premium Duo",
    "t1_tracked": false,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 4.99,
-   "new_price": 5.99,
+   "old_price": 12.99,
+   "new_price": 14.99,
+   "effective_date": "2023-07-24",
+   "date_kind": "announced",
+   "announced_date": "2023-07-24",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-prices/"
+    ],
+    "news": [
+     "https://www.theverge.com/2023/7/24/23805364/spotify-us-price-increase-10-99-a-month-9-99-month-twelve-years"
+    ]
+   },
+   "wayback": [],
+   "checked": "2026-11-28",
+   "note": "Announced 24 Jul 2023 (the newsroom lists the new US prices, The Verge the old ones). Existing subscribers get one month grace after the email."
+  },
+  {
+   "id": "spotify-family-2023-07-24",
+   "service": "Spotify",
+   "plan": "Premium Family",
+   "t1_tracked": false,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 15.99,
+   "new_price": 16.99,
    "effective_date": "2023-07-24",
    "date_kind": "announced",
    "announced_date": "2023-07-24",
@@ -1323,41 +1531,15 @@
    "note": "Announced 24 Jul 2023 (the newsroom lists the new US prices, The Verge the old ones). Existing subscribers get one month grace after the email."
   },
   {
-   "id": "spotify-family-2023-07-24",
+   "id": "spotify-student-2023-07-24",
    "service": "Spotify",
-   "plan": "Premium Family",
+   "plan": "Premium Student",
    "t1_tracked": false,
    "region": "US",
    "currency": "USD",
    "per": "month",
-   "old_price": 15.99,
-   "new_price": 16.99,
-   "effective_date": "2023-07-24",
-   "date_kind": "announced",
-   "announced_date": "2023-07-24",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [
-     "https://newsroom.spotify.com/2023-07-24/adjusting-our-spotify-premium-prices/"
-    ],
-    "news": [
-     "https://www.theverge.com/2023/7/24/23805364/spotify-us-price-increase-10-99-a-month-9-99-month-twelve-years"
-    ]
-   },
-   "wayback": [],
-   "checked": "2026-11-28",
-   "note": "Announced 24 Jul 2023 (the newsroom lists the new US prices, The Verge the old ones). Existing subscribers get one month grace after the email."
-  },
-  {
-   "id": "spotify-duo-2023-07-24",
-   "service": "Spotify",
-   "plan": "Premium Duo",
-   "t1_tracked": false,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 12.99,
-   "new_price": 14.99,
+   "old_price": 4.99,
+   "new_price": 5.99,
    "effective_date": "2023-07-24",
    "date_kind": "announced",
    "announced_date": "2023-07-24",
@@ -1403,6 +1585,70 @@
    "note": "Date is Ars Technica's report (20 Jul 2023). The family plan stayed $22.99 (9to5Google). Wayback 1 Jan 2023 shows \"Then $11.99/month\"."
   },
   {
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-plus-2023-07-18",
+   "service": "Peacock",
+   "plan": "Premium Plus",
+   "t1_id": "peacock-plus",
+   "old_price": 9.99,
+   "new_price": 11.99,
+   "effective_date": "2023-07-18",
+   "announced_date": "2023-07-17",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20230711013806/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20230725234755/https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnn.com/2023/07/18/business/peacock-price-hike-august",
+     "https://variety.com/2023/digital/news/peacock-price-increase-1235672565/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20230711013806/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20230725234755/https://www.peacocktv.com/"
+   ],
+   "note": "First Peacock price rise. New subscribers from 18 Jul 2023. Existing subscribers from 17 Aug 2023. The tier was called Plus on the Jan 2022 page."
+  },
+  {
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "stamp": "HIKED",
+   "checked": "2026-11-28",
+   "date_kind": "effective_new",
+   "t1_tracked": true,
+   "id": "peacock-prem-2023-07-18",
+   "service": "Peacock",
+   "plan": "Premium",
+   "t1_id": "peacock-prem",
+   "old_price": 4.99,
+   "new_price": 5.99,
+   "effective_date": "2023-07-18",
+   "announced_date": "2023-07-17",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20230711013806/https://www.peacocktv.com/",
+     "https://web.archive.org/web/20230725234755/https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnn.com/2023/07/18/business/peacock-price-hike-august",
+     "https://variety.com/2023/digital/news/peacock-price-increase-1235672565/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20230711013806/https://www.peacocktv.com/",
+    "https://web.archive.org/web/20230725234755/https://www.peacocktv.com/"
+   ],
+   "note": "First Peacock price rise. New subscribers from 18 Jul 2023. Existing subscribers from 17 Aug 2023."
+  },
+  {
    "id": "disney-premium-2022-12-08",
    "service": "Disney+",
    "plan": "Premium (no ads)",
@@ -1419,6 +1665,8 @@
    "stamp": "HIKED",
    "sources": {
     "primary": [
+     "https://web.archive.org/web/20221101002259/https://www.disneyplus.com/",
+     "https://web.archive.org/web/20221209002028/https://www.disneyplus.com/",
      "https://press.disneyplus.com/news/ad-supported-disney-plus-subscription-tier-to-launch-in-us-december-8",
      "https://press.disneyplus.com/ad-supported-disney-plus-plan-now-available-in-the-us"
     ],
@@ -1426,38 +1674,12 @@
      "https://www.cnbc.com/2022/08/10/disney-raises-price-on-ad-free-disney-38percent-as-part-of-new-pricing-structure.html"
     ]
    },
-   "wayback": [],
-   "checked": "2026-11-28",
-   "note": "The only Disney+ plan before 8 Dec 2022 cost $7.99. That day it became the ad-free plan at $10.99 and an ad plan (Basic) launched at $7.99. Announced 10 Aug 2022."
-  },
-  {
-   "id": "apple-tv-2022-10-24",
-   "service": "Apple TV",
-   "plan": "Monthly (then Apple TV+)",
-   "t1_id": "apple-tv",
-   "t1_tracked": true,
-   "region": "US",
-   "currency": "USD",
-   "per": "month",
-   "old_price": 4.99,
-   "new_price": 6.99,
-   "effective_date": "2022-10-24",
-   "date_kind": "reported",
-   "stamp": "HIKED",
-   "sources": {
-    "primary": [],
-    "news": [
-     "https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-apple-music.html",
-     "https://www.tvinsider.com/1066804/apple-tv-plus-price-increase-2022/"
-    ]
-   },
    "wayback": [
-    "https://web.archive.org/web/20221001082039/https://www.apple.com/apple-tv-plus/",
-    "https://web.archive.org/web/20221101063704/https://www.apple.com/apple-tv-plus/",
-    "https://web.archive.org/web/20221024235457/https://www.tvinsider.com/1066804/apple-tv-plus-price-increase-2022/"
+    "https://web.archive.org/web/20221101002259/https://www.disneyplus.com/",
+    "https://web.archive.org/web/20221209002028/https://www.disneyplus.com/"
    ],
    "checked": "2026-11-28",
-   "note": "First Apple TV+ price rise. Date is CNBC and TV Insider, 24 Oct 2022. Wayback 1 Oct $4.99 vs 1 Nov $6.99."
+   "note": "The only Disney+ plan before 8 Dec 2022 cost $7.99. That day it became the ad-free plan at $10.99 and an ad plan (Basic) launched at $7.99. Announced 10 Aug 2022."
   },
   {
    "id": "apple-music-2022-10-24",
@@ -1486,6 +1708,37 @@
    ],
    "checked": "2026-11-28",
    "note": "Date is CNBC, 24 Oct 2022. Wayback 1 Oct $9.99 vs 1 Nov $10.99. 9to5Mac (17 Jul 2026) confirms $9.99 to $10.99 in Oct 2022."
+  },
+  {
+   "id": "apple-tv-2022-10-24",
+   "service": "Apple TV",
+   "plan": "Monthly (then Apple TV+)",
+   "t1_id": "apple-tv",
+   "t1_tracked": true,
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "old_price": 4.99,
+   "new_price": 6.99,
+   "effective_date": "2022-10-24",
+   "date_kind": "reported",
+   "stamp": "HIKED",
+   "sources": {
+    "primary": [
+     "https://web.archive.org/web/20221001082039/https://www.apple.com/apple-tv-plus/",
+     "https://web.archive.org/web/20221101063704/https://www.apple.com/apple-tv-plus/"
+    ],
+    "news": [
+     "https://www.cnbc.com/2022/10/24/apple-raises-prices-on-apple-tv-and-apple-music.html",
+     "https://www.tvinsider.com/1066804/apple-tv-plus-price-increase-2022/"
+    ]
+   },
+   "wayback": [
+    "https://web.archive.org/web/20221001082039/https://www.apple.com/apple-tv-plus/",
+    "https://web.archive.org/web/20221101063704/https://www.apple.com/apple-tv-plus/"
+   ],
+   "checked": "2026-11-28",
+   "note": "First Apple TV+ price rise. Date is CNBC and TV Insider, 24 Oct 2022. Wayback 1 Oct $4.99 vs 1 Nov $6.99."
   },
   {
    "id": "netflix-std-2022-01-14",
@@ -1701,6 +1954,56 @@
     "https://web.archive.org/web/20261111140811/https://support.apple.com/en-us/108047"
    ],
    "covers_from": "2022-01-07"
+  },
+  {
+   "id": "peacock-prem-base-2022-01",
+   "service": "Peacock",
+   "plan": "Premium",
+   "t1_id": "peacock-prem",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "as_of": "2022-01-01",
+   "price": 4.99,
+   "wayback": [
+    "https://web.archive.org/web/20220101232823/https://www.peacocktv.com/"
+   ],
+   "sources": {
+    "primary": [
+     "https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnn.com/2023/07/18/business/peacock-price-hike-august"
+    ]
+   },
+   "checked": "2026-11-28",
+   "note": "Wayback 1 Jan 2022: Premium (limited ads) $4.99/mo. CNN (18 Jul 2023): first-ever price rise, from $4.99.",
+   "covers_from": "2022-01-01"
+  },
+  {
+   "id": "peacock-plus-base-2022-01",
+   "service": "Peacock",
+   "plan": "Premium Plus",
+   "t1_id": "peacock-plus",
+   "region": "US",
+   "currency": "USD",
+   "per": "month",
+   "as_of": "2022-01-01",
+   "price": 9.99,
+   "wayback": [
+    "https://web.archive.org/web/20220101232823/https://www.peacocktv.com/"
+   ],
+   "sources": {
+    "primary": [
+     "https://www.peacocktv.com/"
+    ],
+    "news": [
+     "https://www.cnn.com/2023/07/18/business/peacock-price-hike-august"
+    ]
+   },
+   "checked": "2026-11-28",
+   "note": "Wayback 1 Jan 2022: the ad-free tier was named Plus at $9.99/mo. It became Premium Plus later. CNN (18 Jul 2023): Premium Plus rose from $9.99.",
+   "covers_from": "2022-01-01"
   }
  ],
  "default_basket": [
@@ -1709,7 +2012,7 @@
   "disney-premium",
   "yt-premium",
   "apple-tv",
-  "icloud-200"
+  "peacock-prem"
  ],
  "baseline_year": 2022
 }

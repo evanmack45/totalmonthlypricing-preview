@@ -35,10 +35,9 @@ DTSTART;VALUE=DATE:20251021
 DTEND;VALUE=DATE:20251022
 SUMMARY:Disney+ With ads (Basic) $9.99 to $11.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
- 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
- /disney-plus-hulu-price-increases-october-2025-1236527241/
-URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
- -october-2025-1236527241/
+ 25\; announced 23 Sep 2025. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -48,10 +47,9 @@ DTSTART;VALUE=DATE:20251021
 DTEND;VALUE=DATE:20251022
 SUMMARY:Disney+ Premium (no ads) $15.99 to $18.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
- 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
- /disney-plus-hulu-price-increases-october-2025-1236527241/
-URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
- -october-2025-1236527241/
+ 25\; announced 23 Sep 2025. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -61,10 +59,9 @@ DTSTART;VALUE=DATE:20241017
 DTEND;VALUE=DATE:20241018
 SUMMARY:Disney+ With ads (Basic) $7.99 to $9.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
- 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
- price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
-URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
- espn-plus-2024-1236096956/
+ 24\; announced 6 Aug 2024. Source: https://thewaltdisneycompany.com/news/
+ disney-streaming-playlists/
+URL:https://thewaltdisneycompany.com/news/disney-streaming-playlists/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -74,10 +71,9 @@ DTSTART;VALUE=DATE:20241017
 DTEND;VALUE=DATE:20241018
 SUMMARY:Disney+ Premium (no ads) $13.99 to $15.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
- 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
- price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
-URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
- espn-plus-2024-1236096956/
+ 24\; announced 6 Aug 2024. Source: https://thewaltdisneycompany.com/news/
+ disney-streaming-playlists/
+URL:https://thewaltdisneycompany.com/news/disney-streaming-playlists/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -100,10 +96,11 @@ DTSTART;VALUE=DATE:20221208
 DTEND;VALUE=DATE:20221209
 SUMMARY:Disney+ Premium (no ads) $7.99 to $10.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 8 Dec 202
- 2\; announced 10 Aug 2022. Source: https://press.disneyplus.com/news/ad-s
- upported-disney-plus-subscription-tier-to-launch-in-us-december-8
-URL:https://press.disneyplus.com/news/ad-supported-disney-plus-subscriptio
- n-tier-to-launch-in-us-december-8
+ 2\; announced 10 Aug 2022. Source: https://www.cnbc.com/2022/08/10/disney
+ -raises-price-on-ad-free-disney-38percent-as-part-of-new-pricing-structur
+ e.html
+URL:https://www.cnbc.com/2022/08/10/disney-raises-price-on-ad-free-disney-
+ 38percent-as-part-of-new-pricing-structure.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

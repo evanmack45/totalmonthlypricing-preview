@@ -13,7 +13,8 @@ export function receiptHTML(R, stampFile) {
 <ul class="r-lines" id="r-lines">${R.lines.map((l) => `<li><span class="rl-n">${esc(l.name)}</span><span class="rl-t"><span class="vh">${R.year}: </span>${money(l.thenC)}</span><span class="rl-w"><span class="vh">now: </span>${money(l.nowC)}</span>${l.begins ? `<span class="rl-b">records begin ${dayFmt(l.begins)}</span>` : ''}</li>`).join('')}</ul>
 <div class="r-sum"><span>A MONTH</span><span id="r-then">${money(R.thenC)}</span><span id="r-now">${money(R.nowC)}</span></div>
 <div class="r-due"><div class="r-lbl" id="r-lbl">${extraNeg ? 'PAID LESS SINCE YOU JOINED' : 'EXTRA PAID SINCE YOU JOINED'}, AT LIST PRICES</div><div class="r-big" id="r-big">${extraNeg ? '−' + money(-R.extraC) : '+' + money(R.extraC)}</div>
-<div class="r-share" id="r-share">${esc(R.share)}</div></div>
+<div class="r-share" id="r-share">${esc(R.share)}</div>
+<details class="r-how"><summary>How we count</summary><p>List prices, from the date each change hit new subscribers. Existing subscribers often paid later.</p></details></div>
 <div class="r-chart"><svg id="r-bars" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none" role="img" aria-label="Monthly tab from ${monFmt(R.join)} to ${monFmt(last)}: ${money(R.byMonth[0]?.c || 0)} first month, ${money(R.byMonth.at(-1)?.c || 0)} last month">${bars}<line x1="0" x2="${w}" y1="${thenY.toFixed(2)}" y2="${thenY.toFixed(2)}" class="base"/></svg>
 <div class="r-cap" id="r-cap">Your tab, month by month, ${monFmt(R.join)} to ${monFmt(last)}, at list prices</div></div>
 <details class="r-months"><summary id="r-msum">Every month (${R.byMonth.length})</summary><ol id="r-mlist">${R.byMonth.map((x) => `<li><span>${monFmt(x.m)}</span><span>${money(x.c)}</span></li>`).join('')}</ol></details>`;

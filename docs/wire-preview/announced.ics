@@ -384,10 +384,9 @@ DTSTART;VALUE=DATE:20251021
 DTEND;VALUE=DATE:20251022
 SUMMARY:Disney+ With ads (Basic) $9.99 to $11.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
- 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
- /disney-plus-hulu-price-increases-october-2025-1236527241/
-URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
- -october-2025-1236527241/
+ 25\; announced 23 Sep 2025. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -397,10 +396,9 @@ DTSTART;VALUE=DATE:20251021
 DTEND;VALUE=DATE:20251022
 SUMMARY:Disney+ Premium (no ads) $15.99 to $18.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Oct 20
- 25\; announced 23 Sep 2025. Source: https://variety.com/2025/digital/news
- /disney-plus-hulu-price-increases-october-2025-1236527241/
-URL:https://variety.com/2025/digital/news/disney-plus-hulu-price-increases
- -october-2025-1236527241/
+ 25\; announced 23 Sep 2025. Source: https://help.disneyplus.com/article/d
+ isneyplus-price
+URL:https://help.disneyplus.com/article/disneyplus-price
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -427,6 +425,32 @@ DESCRIPTION:HIKED. US list price per month. new subscribers from 21 Aug 20
  price-increase
 URL:https://www.theverge.com/news/763486/apple-tv-plus-streaming-price-inc
  rease
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-plus-2025-07-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250723
+DTEND;VALUE=DATE:20250724
+SUMMARY:Peacock Premium Plus $13.99 to $16.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Jul 20
+ 25\; announced 17 Jul 2025. Source: https://www.latimes.com/entertainment
+ -arts/business/story/2025-07-17/peacock-raises-fees-3-dollars-a-month
+URL:https://www.latimes.com/entertainment-arts/business/story/2025-07-17/p
+ eacock-raises-fees-3-dollars-a-month
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-prem-2025-07-23@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20250723
+DTEND;VALUE=DATE:20250724
+SUMMARY:Peacock Premium $7.99 to $10.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 23 Jul 20
+ 25\; announced 17 Jul 2025. Source: https://www.latimes.com/entertainment
+ -arts/business/story/2025-07-17/peacock-raises-fees-3-dollars-a-month
+URL:https://www.latimes.com/entertainment-arts/business/story/2025-07-17/p
+ eacock-raises-fees-3-dollars-a-month
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -469,10 +493,9 @@ DTSTART;VALUE=DATE:20241017
 DTEND;VALUE=DATE:20241018
 SUMMARY:Disney+ With ads (Basic) $7.99 to $9.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
- 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
- price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
-URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
- espn-plus-2024-1236096956/
+ 24\; announced 6 Aug 2024. Source: https://thewaltdisneycompany.com/news/
+ disney-streaming-playlists/
+URL:https://thewaltdisneycompany.com/news/disney-streaming-playlists/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -482,10 +505,35 @@ DTSTART;VALUE=DATE:20241017
 DTEND;VALUE=DATE:20241018
 SUMMARY:Disney+ Premium (no ads) $13.99 to $15.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 17 Oct 20
- 24\; announced 6 Aug 2024. Source: https://variety.com/2024/digital/news/
- price-increase-disney-plus-hulu-espn-plus-2024-1236096956/
-URL:https://variety.com/2024/digital/news/price-increase-disney-plus-hulu-
- espn-plus-2024-1236096956/
+ 24\; announced 6 Aug 2024. Source: https://thewaltdisneycompany.com/news/
+ disney-streaming-playlists/
+URL:https://thewaltdisneycompany.com/news/disney-streaming-playlists/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-plus-2024-07-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240718
+DTEND;VALUE=DATE:20240719
+SUMMARY:Peacock Premium Plus $11.99 to $13.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Jul 20
+ 24\; announced 29 Apr 2024. Source: https://www.cnbc.com/2024/04/29/peaco
+ ck-streaming-subscription-prices-to-increase-before-summer-olympics.html
+URL:https://www.cnbc.com/2024/04/29/peacock-streaming-subscription-prices-
+ to-increase-before-summer-olympics.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-prem-2024-07-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20240718
+DTEND;VALUE=DATE:20240719
+SUMMARY:Peacock Premium $5.99 to $7.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Jul 20
+ 24\; announced 29 Apr 2024. Source: https://www.cnbc.com/2024/04/29/peaco
+ ck-streaming-subscription-prices-to-increase-before-summer-olympics.html
+URL:https://www.cnbc.com/2024/04/29/peacock-streaming-subscription-prices-
+ to-increase-before-summer-olympics.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -619,16 +667,41 @@ URL:https://arstechnica.com/gadgets/2023/07/youtube-premium-gets-a-2-price
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:peacock-plus-2023-07-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230718
+DTEND;VALUE=DATE:20230719
+SUMMARY:Peacock Premium Plus $9.99 to $11.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Jul 20
+ 23\; announced 17 Jul 2023. Source: https://www.cnn.com/2023/07/18/busine
+ ss/peacock-price-hike-august
+URL:https://www.cnn.com/2023/07/18/business/peacock-price-hike-august
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:peacock-prem-2023-07-18@totalmonthlypricing.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20230718
+DTEND;VALUE=DATE:20230719
+SUMMARY:Peacock Premium $4.99 to $5.99
+DESCRIPTION:HIKED. US list price per month. new subscribers from 18 Jul 20
+ 23\; announced 17 Jul 2023. Source: https://www.cnn.com/2023/07/18/busine
+ ss/peacock-price-hike-august
+URL:https://www.cnn.com/2023/07/18/business/peacock-price-hike-august
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:disney-premium-2022-12-08@totalmonthlypricing.com
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20221208
 DTEND;VALUE=DATE:20221209
 SUMMARY:Disney+ Premium (no ads) $7.99 to $10.99
 DESCRIPTION:HIKED. US list price per month. new subscribers from 8 Dec 202
- 2\; announced 10 Aug 2022. Source: https://press.disneyplus.com/news/ad-s
- upported-disney-plus-subscription-tier-to-launch-in-us-december-8
-URL:https://press.disneyplus.com/news/ad-supported-disney-plus-subscriptio
- n-tier-to-launch-in-us-december-8
+ 2\; announced 10 Aug 2022. Source: https://www.cnbc.com/2022/08/10/disney
+ -raises-price-on-ad-free-disney-38percent-as-part-of-new-pricing-structur
+ e.html
+URL:https://www.cnbc.com/2022/08/10/disney-raises-price-on-ad-free-disney-
+ 38percent-as-part-of-new-pricing-structure.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

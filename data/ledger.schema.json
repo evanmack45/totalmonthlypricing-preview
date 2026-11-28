@@ -132,6 +132,10 @@
      "note": {
       "type": "string"
      },
+     "existing_line": {
+      "type": "string",
+      "description": "One sentence for the page lede: when existing subscribers pay the new price. Optional."
+     },
      "t1_tracked": {
       "type": "boolean",
       "description": "false = plan T1 does not track (Duo/Family/Student etc.); shown in the ledger only"

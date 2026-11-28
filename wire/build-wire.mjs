@@ -8,7 +8,7 @@ import { receiptHTML, WORD } from '../src/wire/receipt.js';
 const SITE = 'https://totalmonthlypricing.com/';
 const PRE = 'wire-preview/';
 export const WIRE_SERVICES = ['Netflix', 'Spotify', 'Disney+'];
-export const DEFAULT_IDS = ['netflix-std', 'spotify', 'disney-premium', 'yt-premium', 'apple-tv', 'icloud-200'];
+export const DEFAULT_IDS = ['netflix-std', 'spotify', 'disney-premium', 'yt-premium', 'apple-tv', 'peacock-prem'];
 const INK = { hiked: '#b2300b', same: '#4a4650', cut: '#1f6b3a' };
 // How to cancel: steps restated from each company's own help page, read 11/28/2026.
 const CANCEL = {
@@ -22,6 +22,12 @@ const fnv = (s) => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.charCodeA
 const wbLabel = (u) => { const m = /web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})/.exec(u); return m ? `Wayback ${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[1]}` : null; };
 const linkLabel = (u) => wbLabel(u) || host(u);
 const firstSrc = (r) => r.sources.primary[0] && !/web\.archive\.org/.test(r.sources.primary[0]) ? r.sources.primary[0] : r.sources.news[0] || r.sources.primary[0] || r.wayback[0];
+// One lede for every service page, from the newest ledger row. An announced date is never written as the day the price changed.
+export const ledeFor = (r) => {
+  const d = dayFmt(r.effective_date), amt = `${money(c(r.old_price))} to ${money(c(r.new_price))}`;
+  const head = r.date_kind === 'announced' ? `${r.plan}, announced ${d}, ${amt}.` : r.date_kind === 'reported' ? `${r.plan}, reported ${d}, ${amt}.` : r.date_kind === 'effective_existing' ? `${r.plan}, ${amt} for existing subscribers from ${d}.` : `${r.plan}, ${amt} for new subscribers from ${d}.`;
+  return `The latest change: ${head}${r.existing_line ? ' ' + r.existing_line : ''}`;
+};
 const kindLabel = { effective_new: 'new subscribers from', effective_existing: 'existing subscribers from', announced: 'announced', reported: 'reported' };
 
 export function stampSVG(tmpl, service, state) {
@@ -130,6 +136,10 @@ export function buildWire({ here, out, prices }) {
   for (const p of Object.values(plans)) { let g = groups.find((x) => x.name === p.group); if (!g) groups.push((g = { name: p.group, items: [] })); g.items.push(p); }
   const pickList = groups.map((g) => `<fieldset><legend>${esc(g.name)}</legend>${g.items.map((p) => `<label class="pk"><input type="checkbox" value="${p.id}"${DEFAULT_IDS.includes(p.id) ? ' checked' : ''}><span class="pk-n">${esc(p.service)} ${esc(p.plan)}</span><span class="pk-p">${money(p.nowC)}</span><span class="pk-r">${p.from <= `${FIRST_YEAR}-01-01` ? `records from Jan ${FIRST_YEAR}` : `records begin ${dayFmt(p.from)}`}</span></label>`).join('')}</fieldset>`).join('');
   const modelData = { plans, firstYear: FIRST_YEAR, defaults: DEFAULT_IDS, built: today };
+  // "Newest hikes": the newest HIKED row of each of the three most recently hiked services, receipt plans first.
+  const newest = []; for (const r of rows.filter((x) => x.stamp === 'HIKED' && x.t1_tracked)) { if (newest.some((x) => x.service === r.service)) continue; newest.push(r); if (newest.length === 3) break; }
+  const newHikes = newest.map((r) => { const same = rows.filter((x) => x.service === r.service && x.stamp === 'HIKED' && x.t1_tracked && x.effective_date === r.effective_date).sort((a, b) => (b.new_price - b.old_price) - (a.new_price - a.old_price))[0]; return same; });
+  const newPanel = `<section class="w-new" aria-labelledby="h-new" id="newest"><h2 id="h-new">Newest hikes</h2><ul class="nw-list">${newHikes.map((r) => `<li class="nw"><span class="nw-s">${esc(r.service)} ${esc(r.plan)}</span><span class="nw-p num">${money(c(r.old_price))} → ${money(c(r.new_price))}</span><span class="nw-d">${r.date_kind === 'announced' ? 'announced ' : ''}${dayFmt(r.effective_date)}</span><a class="nw-a" href="${esc(firstSrc(r))}" rel="noopener">${esc(linkLabel(firstSrc(r)))}</a></li>`).join('')}</ul></section>`;
   const home = `${head({ title: 'The Price Hike Wire: your apps, priced since you joined (preview)', desc: 'A receipt of what the same subscriptions cost now versus the year you joined, from a dated, sourced ledger of US price changes.', canonical: SITE })}
 <body class="wire">
 <a class="skip" href="#receipt">Skip to the receipt</a>
@@ -144,6 +154,7 @@ ${tapeHTML(rows)}
 </div>
 <article class="receipt" id="receipt" aria-label="Receipt" aria-live="polite">${receiptHTML(R, `stamps/${slug(R.stamp.service)}-${R.stamp.state}.svg`)}</article>
 <nav class="w-svc" aria-label="Price history by service"><span class="w-svc-l">Price history by service</span> ${WIRE_SERVICES.map((s) => `<a href="${slug(s)}/">${esc(s)}</a>`).join(' ')}</nav>
+${newPanel}
 <footer class="w-foot"><p>US list prices for new subscribers, month by month from the 1st. Existing subscribers often paid later. A plan with no record for a month is left out, never guessed. Your picks stay in this page and its link.</p>
 <p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p></footer>
 </main>
@@ -173,7 +184,7 @@ ${tapeHTML(rows)}
 <body class="wire svc">
 <header class="s-top"><a href="../" class="s-back">← The receipt</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
 <main class="s-main">
-<div class="s-head"><div><h1>${esc(s)} price history</h1><p class="lede">The latest change: on ${dayFmt(last.effective_date)}, ${esc(last.plan)} went from ${money(c(last.old_price))} to ${money(c(last.new_price))}.</p></div><img class="s-stamp" src="../stamps/${sl}-${st}.svg" alt="${WORD[st]} stamp: ${esc(s)}" width="120" height="120"></div>
+<div class="s-head"><div><h1>${esc(s)} price history</h1><p class="lede">${esc(ledeFor(last))}</p></div><img class="s-stamp" src="../stamps/${sl}-${st}.svg" alt="${WORD[st]} stamp: ${esc(s)}" width="120" height="120"></div>
 <section aria-labelledby="h-now"><h2 id="h-now">Today, per month</h2><ul class="s-now">${now.map((i) => `<li><span>${esc(i.plan)}</span><span class="num">${money(c(i.price))}${i.per === 'year' ? '/yr' : ''}</span><a href="${esc(i.source)}" rel="noopener">${esc(host(i.source))}</a><span class="ck">checked ${dayFmt(i.checked)}</span></li>`).join('')}</ul></section>
 <section aria-labelledby="h-hist"><h2 id="h-hist">Every change since ${FIRST_YEAR}</h2>
 <figure class="s-chart">${stepChart(sr, plans, ids, today)}<figcaption>Receipt plans only. A line starts where its records begin.</figcaption></figure>
