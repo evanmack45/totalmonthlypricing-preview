@@ -156,6 +156,7 @@ ${tapeHTML(rows)}
 <nav class="w-svc" aria-label="Price history by service"><span class="w-svc-l">Price history by service</span> ${WIRE_SERVICES.map((s) => `<a href="${slug(s)}/">${esc(s)}</a>`).join(' ')}</nav>
 ${newPanel}
 <footer class="w-foot"><p>US list prices for new subscribers, month by month from the 1st. Existing subscribers often paid later. A plan with no record for a month is left out, never guessed. Your picks stay in this page and its link.</p>
+<p>Ledger updated ${dayFmt(ledger.updated)}.</p>
 <p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p></footer>
 </main>
 <dialog id="pick" aria-labelledby="pick-h"><form method="dialog" class="dlg"><h2 id="pick-h">Your apps</h2><div class="pk-list">${pickList}</div><div class="dlg-acts"><button type="button" class="b-ghost" id="pick-clear">Clear</button><button class="b-ink" value="done">Done</button></div></form></dialog>
@@ -190,6 +191,7 @@ ${newPanel}
 <figure class="s-chart">${stepChart(sr, plans, ids, today)}<figcaption>Receipt plans only. A line starts where its records begin.</figcaption></figure>
 <ol class="ledger">${sr.map(ledgerItem).join('')}</ol></section>
 <section aria-labelledby="h-cancel" id="cancel"><h2 id="h-cancel">How to cancel</h2><ol class="s-steps">${cx.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="s-note">${esc(cx.note)} Steps from <a href="${cx.url}" rel="noopener">${esc(cx.title)}</a>, read 28 Nov 2026.</p></section>
+<p class="s-note">Ledger updated ${dayFmt(ledger.updated)}.</p>
 <section aria-labelledby="h-follow" id="follow"><h2 id="h-follow">Follow ${esc(s)} prices</h2>
 <ul class="s-follow"><li><a href="feed.xml">${esc(s)} feed (Atom)</a></li><li><a href="../feed.xml">All changes (Atom)</a></li><li><a href="announced.ics">${esc(s)} dates (.ics)</a></li><li><a href="../announced.ics">All dates (.ics)</a></li></ul>
 <div class="kit-slot" role="note"><b>Reserved for email alerts</b><br>A Kit sign-up form may go here later. For now, follow by feed or calendar.</div></section>
