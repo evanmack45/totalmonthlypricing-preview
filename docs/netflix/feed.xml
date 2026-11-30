@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>tag:totalmonthlypricing.com,2026:wire/netflix</id>
+<title>The Price Hike Wire: Netflix</title>
+<subtitle>Verified US list-price changes. Each entry links its sources.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://totalmonthlypricing.com/netflix/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://totalmonthlypricing.com/netflix/"/>
+<updated>2026-11-28T00:00:00Z</updated>
+<author><name>Total Monthly Pricing</name><uri>https://totalmonthlypricing.com/</uri></author>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-ads-2026-03-26</id>
+<title>Netflix Standard with ads: $7.99 to $8.99 (HIKED)</title>
+<updated>2026-03-26T12:00:00Z</updated>
+<published>2026-03-26T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Standard with ads, US, per month: $7.99 to $8.99, new subscribers from 26 Mar 2026.&lt;/p&gt;&lt;p&gt;New members from 26 Mar 2026. Existing members in the coming weeks, after a month&#39;s notice (MacRumors).&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;reuters.com&lt;/a&gt;, &lt;a href=&quot;https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/&quot;&gt;macrumors.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-prem-2026-03-26</id>
+<title>Netflix Premium: $24.99 to $26.99 (HIKED)</title>
+<updated>2026-03-26T12:00:00Z</updated>
+<published>2026-03-26T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Premium, US, per month: $24.99 to $26.99, new subscribers from 26 Mar 2026.&lt;/p&gt;&lt;p&gt;New members from 26 Mar 2026. Existing members in the coming weeks, after a month&#39;s notice (MacRumors).&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;reuters.com&lt;/a&gt;, &lt;a href=&quot;https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/&quot;&gt;macrumors.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-std-2026-03-26</id>
+<title>Netflix Standard: $17.99 to $19.99 (HIKED)</title>
+<updated>2026-03-26T12:00:00Z</updated>
+<published>2026-03-26T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Standard, US, per month: $17.99 to $19.99, new subscribers from 26 Mar 2026.&lt;/p&gt;&lt;p&gt;New members from 26 Mar 2026. Existing members in the coming weeks, after a month&#39;s notice (MacRumors).&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;reuters.com&lt;/a&gt;, &lt;a href=&quot;https://www.macrumors.com/2026/03/26/netflix-price-increase-2025/&quot;&gt;macrumors.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260322192643/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260502142340/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20260326223159/https://www.reuters.com/business/media-telecom/netflix-raises-subscription-prices-across-all-plans-us-2026-03-26/&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-ads-2025-01-21</id>
+<title>Netflix Standard with ads: $6.99 to $7.99 (HIKED)</title>
+<updated>2025-01-21T12:00:00Z</updated>
+<published>2025-01-21T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://help.netflix.com/en/node/24926"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Standard with ads, US, per month: $6.99 to $7.99, announced 21 Jan 2025.&lt;/p&gt;&lt;p&gt;Announced in the 21 Jan 2025 shareholder letter (&quot;adjusting prices today&quot;), and 9to5Mac wrote &quot;Starting today&quot;. Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025 (the page shows all three plans).&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://help.netflix.com/en/node/24926&quot;&gt;help.netflix.com&lt;/a&gt;, &lt;a href=&quot;https://www.cnbc.com/2025/01/21/netflix-raises-prices.html&quot;&gt;cnbc.com&lt;/a&gt;, &lt;a href=&quot;https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/&quot;&gt;9to5mac.com&lt;/a&gt;, &lt;a href=&quot;https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/&quot;&gt;indiewire.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-prem-2025-01-21</id>
+<title>Netflix Premium: $22.99 to $24.99 (HIKED)</title>
+<updated>2025-01-21T12:00:00Z</updated>
+<published>2025-01-21T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://help.netflix.com/en/node/24926"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Premium, US, per month: $22.99 to $24.99, announced 21 Jan 2025.&lt;/p&gt;&lt;p&gt;Announced in the 21 Jan 2025 shareholder letter (&quot;adjusting prices today&quot;), and 9to5Mac wrote &quot;Starting today&quot;. Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025 (the page shows all three plans).&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://help.netflix.com/en/node/24926&quot;&gt;help.netflix.com&lt;/a&gt;, &lt;a href=&quot;https://www.cnbc.com/2025/01/21/netflix-raises-prices.html&quot;&gt;cnbc.com&lt;/a&gt;, &lt;a href=&quot;https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/&quot;&gt;9to5mac.com&lt;/a&gt;, &lt;a href=&quot;https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/&quot;&gt;indiewire.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-std-2025-01-21</id>
+<title>Netflix Standard: $15.49 to $17.99 (HIKED)</title>
+<updated>2025-01-21T12:00:00Z</updated>
+<published>2025-01-21T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://help.netflix.com/en/node/24926"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Standard, US, per month: $15.49 to $17.99, announced 21 Jan 2025.&lt;/p&gt;&lt;p&gt;Announced in the 21 Jan 2025 shareholder letter (&quot;adjusting prices today&quot;), and 9to5Mac wrote &quot;Starting today&quot;. Existing-member timing not pinned. Wayback pair 1 Jan vs 1 Feb 2025.&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://help.netflix.com/en/node/24926&quot;&gt;help.netflix.com&lt;/a&gt;, &lt;a href=&quot;https://www.cnbc.com/2025/01/21/netflix-raises-prices.html&quot;&gt;cnbc.com&lt;/a&gt;, &lt;a href=&quot;https://9to5mac.com/2025/01/21/netflix-price-increase-all-three-plans/&quot;&gt;9to5mac.com&lt;/a&gt;, &lt;a href=&quot;https://www.indiewire.com/news/business/netflix-raising-prices-2025-after-record-quarter-1235087000/&quot;&gt;indiewire.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250101003755/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20250201093649/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+<entry>
+<id>tag:totalmonthlypricing.com,2026:wire/netflix-std-2022-01-14</id>
+<title>Netflix Standard: $13.99 to $15.49 (HIKED)</title>
+<updated>2022-01-14T12:00:00Z</updated>
+<published>2022-01-14T12:00:00Z</published>
+<link rel="alternate" type="text/html" href="https://help.netflix.com/en/node/24926"/>
+<category term="HIKED"/>
+<content type="html">&lt;p&gt;Netflix Standard, US, per month: $13.99 to $15.49, new subscribers from 14 Jan 2022.&lt;/p&gt;&lt;p&gt;New members from 14 Jan 2022. Existing members got 30 days notice.&lt;/p&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://help.netflix.com/en/node/24926&quot;&gt;help.netflix.com&lt;/a&gt;, &lt;a href=&quot;https://www.macrumors.com/2022/01/14/netflix-raises-prices/&quot;&gt;macrumors.com&lt;/a&gt;, &lt;a href=&quot;https://www.cnbc.com/2022/01/14/netflix-raises-prices-in-us-and-canada-stock-pops.html&quot;&gt;cnbc.com&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20220113061514/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;, &lt;a href=&quot;https://web.archive.org/web/20220201054359/https://help.netflix.com/en/node/24926&quot;&gt;web.archive.org&lt;/a&gt;&lt;/p&gt;</content>
+</entry>
+</feed>

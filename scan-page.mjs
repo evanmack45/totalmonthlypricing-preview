@@ -189,13 +189,13 @@ export function previewRedirect({ SITE }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${SITE}">
+<link rel="canonical" href="${SITE}calculator/">
 <title>Moved: Total Monthly Pricing</title>
-<script>location.replace('../' + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0; url=../">
+<script>location.replace('../calculator/' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=../calculator/">
 </head>
 <body>
-<p>This page moved to <a href="../">totalmonthlypricing.com</a>.</p>
+<p>This page moved to <a href="../calculator/">totalmonthlypricing.com/calculator/</a>.</p>
 </body>
 </html>
 `;

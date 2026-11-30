@@ -10,7 +10,7 @@ const SITE = 'https://totalmonthlypricing.com/';
 import { EXAMPLE_IDS, SCAN_EXAMPLE_IDS } from './scripts/example.mjs';
 import { scanPage, previewRedirect, SCAN_DIR } from './scan-page.mjs';
 import { execFileSync } from 'node:child_process';
-import { buildWire } from './wire/build-wire.mjs';
+import { buildWire, legacyWire } from './wire/build-wire.mjs';
 // Build gate: the Wire ledger must pass its checks (sources, dates, stamps, baselines, chains, T1 prices) or nothing builds.
 try { execFileSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'scripts/check-ledger.mjs')], { stdio: 'pipe' }); }
 catch (e) { console.error(String(e.stdout || '') + String(e.stderr || '')); throw new Error('scripts/check-ledger.mjs failed: ledger.json is not buildable'); }
@@ -415,7 +415,7 @@ ${CSV_COLS.map(([n, d]) => `      <tr><th scope="row"><code>${n}</code></th><td>
 // Link card: og-receipt-v2.png, a new path so share caches don't keep the old basket. make-og.mjs --ansel draws it from
 // this page and fails if its numbers differ from prices.json for SCAN_EXAMPLE_IDS.
 const SCAN_OG = 'og-receipt-v2.png';
-const HOME_LASTMOD = '2026-11-27'; // the day the home page changed to the scan layout
+const HOME_LASTMOD = JSON.parse(readFileSync(join(here, 'data/ledger.json'), 'utf8')).updated; // the Wire home: the ledger's updated date
 const scanEx = SCAN_EXAMPLE_IDS.map((id) => data.items.find((i) => i.id === id));
 const scanYear = scanEx.reduce((t, it) => t + yearC(it), 0);
 const SCAN_OG_ALT = `A receipt on orange: ${scanEx.map((it) => `${it.service} ${it.plan}`).join(', ')} add up to ${usdC(scanYear * (END - AGE))} from age ${AGE} to ${END}, or ${usdC(Math.round(scanYear / 365.25))} a day.`;
@@ -424,7 +424,13 @@ const scanHTML = scanPage({ data, SITE, AGE, END, EXAMPLE: SCAN_EXAMPLE_IDS, mon
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'fonts'), { recursive: true });
 mkdirSync(join(out, 'data'), { recursive: true });
-writeFileSync(join(out, 'index.html'), scanHTML);
+// 11/30/2026: the Wire takes the root. The scan calculator that was the home page moves to /calculator/ (indexable, canonical to itself);
+// its relative asset paths get a ../ prefix, and its scan.js copy does too (calculator/scan.js). Old #p=... links on / forward there (wire home head).
+const CALC = `${SITE}calculator/`;
+const up = (h) => h.replace(/(\s(?:src|href))="(?!https?:|#|\/|mailto:|data:)([^"]*)"/g, '$1="../$2"').replace(/srcset="([^"]*)"/g, (_, v) => `srcset="${v.split(',').map((x) => '../' + x.trim()).join(', ')}"`).replace(/"logos\//g, '"../logos/').replace('src="../scan.js"', 'src="scan.js"')
+  .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${CALC}">`).replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${CALC}">`).replace(`"url":"${SITE}"`, `"url":"${CALC}"`);
+mkdirSync(join(out, 'calculator'), { recursive: true });
+writeFileSync(join(out, 'calculator/index.html'), up(scanHTML));
 mkdirSync(join(out, 'streaming-price-history'), { recursive: true });
 writeFileSync(join(out, 'streaming-price-history/index.html'), phHTML);
 copyFileSync(join(here, 'src/style.css'), join(out, 'style.css')); // history and /data/ pages
@@ -440,12 +446,15 @@ mkdirSync(join(out, SCAN_DIR), { recursive: true });
 writeFileSync(join(out, SCAN_DIR, 'index.html'), previewRedirect({ SITE }));
 copyFileSync(join(here, 'src/scan-assets', SCAN_OG), join(out, SCAN_DIR, SCAN_OG)); // the staged card URL Shears/Dash saw keeps working
 for (const f of ['scan.css', 'scan.js']) copyFileSync(join(here, 'src', f), join(out, f));
+writeFileSync(join(out, 'calculator/scan.js'), readFileSync(join(here, 'src/scan.js'), 'utf8').replace("'img/perforation.webp'", "'../img/perforation.webp'"));
 // Home images, logos, favicons and the link card sit at the site root.
 cpSync(join(here, 'src/scan-assets'), out, { recursive: true });
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[SITE, PH, ...(DATA_INDEXED ? [DATA] : [])].map((u) => `<url><loc>${u}</loc>${u === SITE ? `<lastmod>${HOME_LASTMOD}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[SITE, `${SITE}netflix/`, `${SITE}spotify/`, `${SITE}disney-plus/`, CALC, PH, ...(DATA_INDEXED ? [DATA] : [])].map((u) => `<url><loc>${u}</loc>${u === SITE ? `<lastmod>${HOME_LASTMOD}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
 writeFileSync(join(out, 'CNAME'), 'totalmonthlypricing.com'); // no trailing newline: same bytes as the committed file
 writeFileSync(join(out, '.nojekyll'), '');
 const wire = buildWire({ here, out, prices: data });
-console.log(`wire-preview: ${wire.rows} ledger rows, default share line: ${wire.R.share}`);
+copyFileSync(join(here, 'src/wire/og-wire.png'), join(out, 'og-wire.png'));
+const moved = legacyWire({ out });
+console.log(`wire: ${wire.rows} ledger rows, default share line: ${wire.R.share}`);
 console.log(`built ${out}: ${data.items.length} prices, ${groups.length} groups, as of ${asOf}`);

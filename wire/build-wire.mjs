@@ -1,12 +1,15 @@
-// The Price Hike Wire preview: writes docs/wire-preview/ (receipt + tape, 3 service pages, feeds, .ics, stamps).
-// Preview rules: noindex, canonical = planned final URL, not in the sitemap, not linked from live pages, no beacon.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+// The Price Hike Wire (promoted 11/30/2026): writes the site root (receipt + tape), /netflix/, /spotify/, /disney-plus/, feeds, .ics, stamps.
+// Live rules: indexable, canonical = itself, in the sitemap, Cloudflare Web Analytics beacon (the only tracker). /wire-preview/ keeps noindex redirect stubs (see legacyWire).
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildPlans, compute, money, dayFmt, monFmt, slug, c, FIRST_YEAR } from '../src/wire/model.js';
 import { receiptHTML, WORD } from '../src/wire/receipt.js';
 
 const SITE = 'https://totalmonthlypricing.com/';
-const PRE = 'wire-preview/';
+const PRE = '';
+export const OLD = 'wire-preview/';
+const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa90a8e64a1e450c81d51544ab7d80f1"}'></script>`; // same snippet and token as the T1 home (3042aac); Evan 11/28 12:27 PM CT
+const OG = 'og-wire.png';
 export const WIRE_SERVICES = ['Netflix', 'Spotify', 'Disney+'];
 export const DEFAULT_IDS = ['netflix-std', 'spotify', 'disney-premium', 'yt-premium', 'apple-tv', 'peacock-prem'];
 const INK = { hiked: '#b2300b', same: '#4a4650', cut: '#1f6b3a' };
@@ -26,7 +29,7 @@ const firstSrc = (r) => r.sources.primary[0] && !/web\.archive\.org/.test(r.sour
 export const ledeFor = (r) => {
   const d = dayFmt(r.effective_date), amt = `${money(c(r.old_price))} to ${money(c(r.new_price))}`;
   const head = r.date_kind === 'announced' ? `${r.plan}, announced ${d}, ${amt}.` : r.date_kind === 'reported' ? `${r.plan}, reported ${d}, ${amt}.` : r.date_kind === 'effective_existing' ? `${r.plan}, ${amt} for existing subscribers from ${d}.` : `${r.plan}, ${amt} for new subscribers from ${d}.`;
-  return `The latest change: ${head}${r.existing_line ? ' ' + r.existing_line : ''}`;
+  return `${r.lede_short ? '' : 'The latest change: '}${r.lede_short ? head[0].toUpperCase() + head.slice(1) : head}${r.existing_line ? ' ' + r.existing_line : ''}`;
 };
 const kindLabel = { effective_new: 'new subscribers from', effective_existing: 'existing subscribers from', announced: 'announced', reported: 'reported' };
 
@@ -46,7 +49,17 @@ const head = ({ title, desc, canonical, css = 'wire.css', extra = '' }) => `<!do
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex, nofollow">
+<meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}${OG}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Price Hike Wire receipt: what the same subscriptions cost now versus 2022.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}${OG}">
 <link rel="canonical" href="${canonical}">
 <meta name="theme-color" content="#1d1b22">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -140,7 +153,7 @@ export function buildWire({ here, out, prices }) {
   const newest = []; for (const r of rows.filter((x) => x.stamp === 'HIKED' && x.t1_tracked)) { if (newest.some((x) => x.service === r.service)) continue; newest.push(r); if (newest.length === 3) break; }
   const newHikes = newest.map((r) => { const same = rows.filter((x) => x.service === r.service && x.stamp === 'HIKED' && x.t1_tracked && x.effective_date === r.effective_date).sort((a, b) => (b.new_price - b.old_price) - (a.new_price - a.old_price))[0]; return same; });
   const newPanel = `<section class="w-new" aria-labelledby="h-new" id="newest"><h2 id="h-new">Newest hikes</h2><ul class="nw-list">${newHikes.map((r) => `<li class="nw"><span class="nw-s">${esc(r.service)} ${esc(r.plan)}</span><span class="nw-p num">${money(c(r.old_price))} → ${money(c(r.new_price))}</span><span class="nw-d">${r.date_kind === 'announced' ? 'announced ' : ''}${dayFmt(r.effective_date)}</span><a class="nw-a" href="${esc(firstSrc(r))}" rel="noopener">${esc(linkLabel(firstSrc(r)))}</a></li>`).join('')}</ul></section>`;
-  const home = `${head({ title: 'The Price Hike Wire: your apps, priced since you joined (preview)', desc: 'A receipt of what the same subscriptions cost now versus the year you joined, from a dated, sourced ledger of US price changes.', canonical: SITE })}
+  const home = `${head({ extra: `<script>if(/^#(p=|prices)/.test(location.hash))location.replace('calculator/'+location.search+location.hash)</script>\n`, title: 'The Price Hike Wire: your apps, priced since you joined', desc: 'A receipt of what the same subscriptions cost now versus the year you joined, from a dated, sourced ledger of US price changes.', canonical: SITE })}
 <body class="wire">
 <a class="skip" href="#receipt">Skip to the receipt</a>
 ${tapeHTML(rows)}
@@ -157,12 +170,14 @@ ${tapeHTML(rows)}
 ${newPanel}
 <footer class="w-foot"><p>US list prices for new subscribers, month by month from the 1st. Existing subscribers often paid later. A plan with no record for a month is left out, never guessed. Your picks stay in this page and its link.</p>
 <p>Ledger updated ${dayFmt(ledger.updated)}.</p>
-<p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p></footer>
+<p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p>
+<p><a href="calculator/">Subscription calculator</a> · <a href="streaming-price-history/">Streaming price history</a> · <a href="data/">Price data (CC BY 4.0)</a></p></footer>
 </main>
 <dialog id="pick" aria-labelledby="pick-h"><form method="dialog" class="dlg"><h2 id="pick-h">Your apps</h2><div class="pk-list">${pickList}</div><div class="dlg-acts"><button type="button" class="b-ghost" id="pick-clear">Clear</button><button class="b-ink" value="done">Done</button></div></form></dialog>
 <dialog id="share" aria-labelledby="share-h"><div class="dlg"><h2 id="share-h">Share your receipt</h2><img id="share-img" alt="Your receipt as an image" width="540" height="675"><p class="share-url"><span class="vh">Link: </span><span id="share-url"></span></p><div class="dlg-acts"><button type="button" class="b-ghost" id="share-copy">Copy link</button><a class="b-ghost" id="share-dl" download="price-hike-receipt.png" href="#">Download image</a><button type="button" class="b-ink" id="share-native" hidden>Share…</button><button type="button" class="b-ghost" id="share-close">Close</button></div><p class="share-note" id="share-note" role="status"></p></div></dialog>
 <script id="wire-data" type="application/json">${JSON.stringify(modelData).replace(/</g, '\\u003c')}</script>
 <script type="module" src="wire.js"></script>
+${BEACON}
 </body>
 </html>
 `;
@@ -181,7 +196,7 @@ ${newPanel}
     const ids = now.filter((i) => i.per === 'month' && (ledger.rows.some((r) => r.t1_id === i.id))).map((i) => i.id);
     const last = sr[0], st = last.stamp.toLowerCase();
     mkdirSync(join(dir, sl), { recursive: true });
-    const page = `${head({ title: `${s} price history, US (preview)`, desc: `Every verified US ${s} price change since ${FIRST_YEAR}, with dates and sources, how to cancel, and feeds.`, canonical: `${SITE}${sl}/`, css: '../wire.css' })}
+    const page = `${head({ title: `${s} price history, US`, desc: `Every verified US ${s} price change since ${FIRST_YEAR}, with dates and sources, how to cancel, and feeds.`, canonical: `${SITE}${sl}/`, css: '../wire.css' })}
 <body class="wire svc">
 <header class="s-top"><a href="../" class="s-back">← The receipt</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
 <main class="s-main">
@@ -196,6 +211,7 @@ ${newPanel}
 <ul class="s-follow"><li><a href="feed.xml">${esc(s)} feed (Atom)</a></li><li><a href="../feed.xml">All changes (Atom)</a></li><li><a href="announced.ics">${esc(s)} dates (.ics)</a></li><li><a href="../announced.ics">All dates (.ics)</a></li></ul>
 <div class="kit-slot" role="note"><b>Reserved for email alerts</b><br>A Kit sign-up form may go here later. For now, follow by feed or calendar.</div></section>
 </main>
+${BEACON}
 </body>
 </html>
 `;
@@ -204,4 +220,38 @@ ${newPanel}
     writeFileSync(join(dir, sl, 'announced.ics'), ics(sr, `Price Hike Wire: ${s}`, updated));
   }
   return { rows: rows.length, R, today };
+}
+
+// Redirect stub: noindex, canonical = the target, meta refresh (drops the hash) plus a script that keeps the query and the #r=... hash first. No beacon.
+export const stubHTML = (target, rel) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${target}">
+<title>Moved: The Price Hike Wire</title>
+<script>location.replace('${rel}' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${rel}">
+</head>
+<body>
+<p>This page moved to <a href="${rel}">${target.replace('https://', '')}</a>.</p>
+</body>
+</html>
+`;
+
+// /wire-preview/: the four preview pages become noindex redirect stubs. Data files that were published there (ledger.json, feeds, .ics,
+// stamps) keep answering at their old URLs as copies of the live files, so no URL that was live breaks. Stubs stay out of the sitemap.
+export function legacyWire({ out }) {
+  const dir = join(out, OLD);
+  mkdirSync(join(dir, 'stamps'), { recursive: true });
+  const map = { '': ['', '../'], netflix: ['netflix/', '../../netflix/'], spotify: ['spotify/', '../../spotify/'], 'disney-plus': ['disney-plus/', '../../disney-plus/'] };
+  for (const [sl, [path, rel]] of Object.entries(map)) {
+    mkdirSync(join(dir, sl), { recursive: true });
+    writeFileSync(join(dir, sl, 'index.html'), stubHTML(SITE + path, rel));
+    if (sl) for (const f of ['feed.xml', 'announced.ics']) copyFileSync(join(out, sl, f), join(dir, sl, f));
+  }
+  for (const f of ['feed.xml', 'announced.ics', 'ledger.json']) copyFileSync(join(out, f), join(dir, f));
+  for (const f of readdirSync(join(out, 'stamps'))) copyFileSync(join(out, 'stamps', f), join(dir, 'stamps', f));
+  return Object.entries(map).map(([sl, [path]]) => [`/${OLD}${sl ? sl + '/' : ''}`, `/${path}`]);
 }

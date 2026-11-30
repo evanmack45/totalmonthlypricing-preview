@@ -174,3 +174,4 @@ dialog::backdrop{background:rgba(29,27,34,.55)}
 .r-how{margin-top:6px;font-size:14px}
 .r-how summary{cursor:pointer;min-height:48px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
 .r-how p{margin:0 0 6px;max-width:44ch;color:var(--muted)}
+@media (max-width:430px){.s-stamp{width:84px;height:84px}}
