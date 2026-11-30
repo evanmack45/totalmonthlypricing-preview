@@ -161,13 +161,17 @@
   const CANONICAL = 'https://totalmonthlypricing.com/';
   // Shares and links always point at the canonical home, never localhost.
   const publicPage = () => CANONICAL;
+  // The one link builder for every share path (Copy link, Post to X, the phone share sheet): the calculator page, never
+  // localhost and never / (which only forwards), carrying the current picks as #p=...&age=N. opts.ref adds ?ref=share
+  // BEFORE the hash, which readHash() ignores, so the picks restore either way.
+  const SHARE_REF = '?ref=share';
+  const pickUrl = ({ ref = false } = {}) => `${publicPage()}calculator/${ref ? SHARE_REF : ''}${toHash()}`;
   const publicLink = (hash) => `${publicPage()}${hash && hash !== '#' ? (hash.startsWith('#') ? hash : '#' + hash) : ''}`;
   const publicFooter = (hash) => publicLink(hash).replace(/^https?:\/\//, '');
   const msg = $('#share-msg');
   const say = (s) => { msg.textContent = s; clearTimeout(say.t); say.t = setTimeout(() => (msg.textContent = ''), 4000); };
   const shareBtn = $('#sharebtn'), dlg = $('#share-dlg'), xLink = $('#x-post'), copyBtn = $('#share'), saveBtn = $('#save'), img = $('#share-img');
-  const SHARE_REF = '?ref=share';
-  const shareUrl = () => `${publicPage()}${SHARE_REF}`;
+  const shareUrl = () => pickUrl({ ref: true });
   const shareText = () => {
     const { m, y, a, life } = sums();
     const cost = m ? `${usd(m)} a month${a ? ` plus ${usd(a)} a year` : ''}` : `${usd(y)} a year`;
@@ -225,7 +229,7 @@
   });
   copyBtn.addEventListener('click', async () => {
     history.replaceState(null, '', toHash());
-    const url = publicLink(toHash());
+    const url = pickUrl();
     try {
       await navigator.clipboard.writeText(url);
       copyBtn.textContent = 'Copied'; copyBtn.dataset.state = 'copied';
