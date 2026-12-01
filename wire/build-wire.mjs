@@ -83,14 +83,30 @@ const followScript = `<script>
 })();
 </script>`;
 
+function followHero(rows, { cap, ledgerHref, updated, mode }) {
+  const n = rows.length;
+  let list;
+  if (mode === 'rows') {
+    const rec = [...rows].sort((a, b) => b.effective_date.localeCompare(a.effective_date) || a.id.localeCompare(b.id));
+    list = `<ol class="fh-list fh-rows">${rec.map((r) => `<li><span class="fh-row"><span class="fh-plan">${esc(r.plan)}</span> <span class="num">${money(c(r.old_price))} → ${money(c(r.new_price))}</span></span><a href="${esc(firstSrc(r))}" rel="noopener">${esc(dayFmt(r.effective_date))} · ${esc(linkLabel(firstSrc(r)))}</a></li>`).join('')}</ol>`;
+  } else {
+    const by = new Map();
+    for (const r of rows) by.set(r.service, (by.get(r.service) || 0) + 1);
+    const groups = [...by.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    list = `<ol class="fh-list fh-services">${groups.map(([s, k]) => `<li><span>${esc(s)}</span><span class="num">${k}</span></li>`).join('')}</ol>`;
+  }
+  return `<figure id="follow-hero" class="follow-hero"><div class="fh-head"><div class="fh-num">${n}</div><figcaption>${esc(cap)}</figcaption></div>${list}<a class="fh-src" href="${esc(ledgerHref)}">ledger.json, updated ${dayFmt(updated)}</a></figure>`;
+}
+
 const followItem = (inner) => `<li>${inner}</li>`;
-function followHTML({ title, desc, canonical, css, backHref, backLabel, h1, lede, items, also = '' }) {
+function followHTML({ title, desc, canonical, css, backHref, backLabel, h1, lede, items, also = '', hero = '' }) {
   return `${head({ title, desc, canonical, css })}
 <body class="wire svc">
 <header class="s-top"><a href="${esc(backHref)}" class="s-back">← ${esc(backLabel)}</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
 <main class="s-main">
 <h1>${esc(h1)}</h1>
 <p class="lede">${esc(lede)}</p>
+${hero}
 <ul class="s-follow">${items.join('')}</ul>
 <p class="follow-note" id="follow-status" role="status"></p>
 ${also}
@@ -257,6 +273,7 @@ ${BEACON}
   }
 
   const followLede = 'Use the Atom feed or the calendar of announced dates. Email alerts may come later.';
+  const followCap = 'Dated US list-price changes in the ledger.';
   const alsoServices = `<ul class="s-follow">${WIRE_SERVICES.map((s) => followItem(`<a href="../${slug(s)}/follow/">Follow ${esc(s)}</a>`)).join('')}</ul>`;
   mkdirSync(join(dir, 'follow'), { recursive: true });
   writeFileSync(join(dir, 'follow', 'index.html'), followHTML({
@@ -268,6 +285,7 @@ ${BEACON}
     backLabel: 'The receipt',
     h1: 'Follow price changes',
     lede: followLede,
+    hero: followHero(rows, { cap: followCap, ledgerHref: '../ledger.json', updated, mode: 'services' }),
     items: [
       followItem(`<a href="../feed.xml">All changes (Atom)</a>`),
       followItem(`<a href="../announced.ics" data-ping-copy>All dates (.ics)</a>`),
@@ -276,7 +294,7 @@ ${BEACON}
     also: alsoServices,
   }));
   for (const s of WIRE_SERVICES) {
-    const sl = slug(s);
+    const sl = slug(s), sr = rows.filter((r) => r.service === s);
     mkdirSync(join(dir, sl, 'follow'), { recursive: true });
     writeFileSync(join(dir, sl, 'follow', 'index.html'), followHTML({
       title: `Follow ${s} prices`,
@@ -287,6 +305,7 @@ ${BEACON}
       backLabel: s,
       h1: `Follow ${s} prices`,
       lede: followLede,
+      hero: followHero(sr, { cap: followCap, ledgerHref: '../../ledger.json', updated, mode: 'rows' }),
       items: [
         followItem(`<a href="../feed.xml">${esc(s)} feed (Atom)</a>`),
         followItem(`<a href="../../feed.xml">All changes (Atom)</a>`),
@@ -302,7 +321,8 @@ ${BEACON}
 <header class="s-top"><a href="/follow/" class="s-back">← Follow changes</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
 <main class="s-main">
 <h1>Copied</h1>
-<p class="lede">The feed or calendar link was copied, or the calendar file was saved.</p>
+<p class="lede">If you just copied a feed or saved a calendar, it is on your clipboard or in your downloads.</p>
+${followHero(rows, { cap: followCap, ledgerHref: '../../ledger.json', updated, mode: 'services' })}
 <ul class="s-follow"><li><a href="/follow/">Back to follow</a></li></ul>
 </main>
 ${BEACON}
