@@ -1,4 +1,4 @@
-// The Price Hike Wire (promoted 11/30/2026): writes the site root (receipt + tape), /netflix/, /spotify/, /disney-plus/, feeds, .ics, stamps.
+// The Price Hike Wire (promoted 11/30/2026): writes the site root (receipt + tape), /netflix/, /spotify/, /disney-plus/, /follow/, /<service>/follow/, /follow/copied/, feeds, .ics, stamps.
 // Live rules: indexable, canonical = itself, in the sitemap, Cloudflare Web Analytics beacon (the only tracker). /wire-preview/ keeps noindex redirect stubs (see legacyWire).
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -66,6 +66,42 @@ const head = ({ title, desc, canonical, css = 'wire.css', extra = '' }) => `<!do
 <link rel="preload" href="/fonts/departure.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">
 ${extra}</head>`;
+
+const followScript = `<script>
+(function () {
+  const status = document.getElementById('follow-status');
+  const ping = () => { const f = document.createElement('iframe'); f.className = 'vh'; f.title = 'Copied'; f.src = '/follow/copied/'; document.body.appendChild(f); };
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-copy');
+      try { await navigator.clipboard.writeText(url); if (status) status.textContent = 'Copied.'; }
+      catch { if (status) status.textContent = url; }
+      ping();
+    });
+  });
+  document.querySelectorAll('a[data-ping-copy]').forEach((a) => a.addEventListener('click', ping));
+})();
+</script>`;
+
+const followItem = (inner) => `<li>${inner}</li>`;
+function followHTML({ title, desc, canonical, css, backHref, backLabel, h1, lede, items, also = '' }) {
+  return `${head({ title, desc, canonical, css })}
+<body class="wire svc">
+<header class="s-top"><a href="${esc(backHref)}" class="s-back">← ${esc(backLabel)}</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
+<main class="s-main">
+<h1>${esc(h1)}</h1>
+<p class="lede">${esc(lede)}</p>
+<ul class="s-follow">${items.join('')}</ul>
+<p class="follow-note" id="follow-status" role="status"></p>
+${also}
+<div class="kit-slot" role="note"><b>Reserved for email alerts</b><br>A Kit sign-up form may go here later. For now, follow by feed or calendar.</div>
+</main>
+${BEACON}
+${followScript}
+</body>
+</html>
+`;
+}
 
 function tapeHTML(rows, base) {
   const item = (r, dup) => `<li class="tp tp-${r.stamp.toLowerCase()}"><span class="tp-s">${esc(r.service.toUpperCase())}</span> <span class="tp-w">${r.stamp}</span> <span class="tp-p">${esc(r.plan)} ${money(c(r.old_price))}→${money(c(r.new_price))}</span> <span class="tp-d">${r.date_kind === 'announced' ? 'ann. ' : r.date_kind === 'reported' ? 'rep. ' : ''}${dayFmt(r.effective_date)}</span> <a class="tp-a" href="${esc(firstSrc(r))}" rel="noopener"${dup ? ' tabindex="-1"' : ''}>${esc(host(firstSrc(r)))}</a></li>`;
@@ -170,7 +206,7 @@ ${tapeHTML(rows)}
 ${newPanel}
 <footer class="w-foot"><p>US list prices for new subscribers, month by month from the 1st. Existing subscribers often paid later. A plan with no record for a month is left out, never guessed. Your picks stay in this page and its link.</p>
 <p>Ledger updated ${dayFmt(ledger.updated)}.</p>
-<p><a href="ledger.json">ledger.json</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p>
+<p><a href="ledger.json">ledger.json</a> · <a href="follow/">Follow changes</a> · <a href="feed.xml">All changes (Atom)</a> · <a href="announced.ics">Announced dates (.ics)</a></p>
 <p><a href="calculator/">Subscription calculator</a> · <a href="streaming-price-history/">Streaming price history</a> · <a href="data/">Price data (CC BY 4.0)</a></p></footer>
 </main>
 <dialog id="pick" aria-labelledby="pick-h"><form method="dialog" class="dlg"><h2 id="pick-h">Your apps</h2><div class="pk-list">${pickList}</div><div class="dlg-acts"><button type="button" class="b-ghost" id="pick-clear">Clear</button><button class="b-ink" value="done">Done</button></div></form></dialog>
@@ -208,7 +244,7 @@ ${BEACON}
 <section aria-labelledby="h-cancel" id="cancel"><h2 id="h-cancel">How to cancel</h2><ol class="s-steps">${cx.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="s-note">${esc(cx.note)} Steps from <a href="${cx.url}" rel="noopener">${esc(cx.title)}</a>, read 28 Nov 2026.</p></section>
 <p class="s-note">Ledger updated ${dayFmt(ledger.updated)}.</p>
 <section aria-labelledby="h-follow" id="follow"><h2 id="h-follow">Follow ${esc(s)} prices</h2>
-<ul class="s-follow"><li><a href="feed.xml">${esc(s)} feed (Atom)</a></li><li><a href="../feed.xml">All changes (Atom)</a></li><li><a href="announced.ics">${esc(s)} dates (.ics)</a></li><li><a href="../announced.ics">All dates (.ics)</a></li></ul>
+<ul class="s-follow"><li><a href="follow/">Follow ${esc(s)} on a page</a></li><li><a href="feed.xml">${esc(s)} feed (Atom)</a></li><li><a href="../feed.xml">All changes (Atom)</a></li><li><a href="announced.ics">${esc(s)} dates (.ics)</a></li><li><a href="../announced.ics">All dates (.ics)</a></li></ul>
 <div class="kit-slot" role="note"><b>Reserved for email alerts</b><br>A Kit sign-up form may go here later. For now, follow by feed or calendar.</div></section>
 </main>
 ${BEACON}
@@ -219,6 +255,61 @@ ${BEACON}
     writeFileSync(join(dir, sl, 'feed.xml'), atom({ id: `tag:totalmonthlypricing.com,2026:wire/${sl}`, title: `The Price Hike Wire: ${s}`, self: `${SITE}${PRE}${sl}/feed.xml`, alt: `${SITE}${PRE}${sl}/`, rows: sr, updated }));
     writeFileSync(join(dir, sl, 'announced.ics'), ics(sr, `Price Hike Wire: ${s}`, updated));
   }
+
+  const followLede = 'Use the Atom feed or the calendar of announced dates. Email alerts may come later.';
+  const alsoServices = `<ul class="s-follow">${WIRE_SERVICES.map((s) => followItem(`<a href="../${slug(s)}/follow/">Follow ${esc(s)}</a>`)).join('')}</ul>`;
+  mkdirSync(join(dir, 'follow'), { recursive: true });
+  writeFileSync(join(dir, 'follow', 'index.html'), followHTML({
+    title: 'Follow the Price Hike Wire',
+    desc: 'Atom feeds and a calendar of announced US price dates for the Price Hike Wire. Email alerts may come later.',
+    canonical: `${SITE}follow/`,
+    css: '../wire.css',
+    backHref: '../',
+    backLabel: 'The receipt',
+    h1: 'Follow price changes',
+    lede: followLede,
+    items: [
+      followItem(`<a href="../feed.xml">All changes (Atom)</a>`),
+      followItem(`<a href="../announced.ics" data-ping-copy>All dates (.ics)</a>`),
+      followItem(`<button type="button" data-copy="${SITE}feed.xml">Copy feed URL</button>`),
+    ],
+    also: alsoServices,
+  }));
+  for (const s of WIRE_SERVICES) {
+    const sl = slug(s);
+    mkdirSync(join(dir, sl, 'follow'), { recursive: true });
+    writeFileSync(join(dir, sl, 'follow', 'index.html'), followHTML({
+      title: `Follow ${s} prices`,
+      desc: `Atom feeds and a calendar of announced US ${s} price dates. Email alerts may come later.`,
+      canonical: `${SITE}${sl}/follow/`,
+      css: '../../wire.css',
+      backHref: '../',
+      backLabel: s,
+      h1: `Follow ${s} prices`,
+      lede: followLede,
+      items: [
+        followItem(`<a href="../feed.xml">${esc(s)} feed (Atom)</a>`),
+        followItem(`<a href="../../feed.xml">All changes (Atom)</a>`),
+        followItem(`<a href="../announced.ics" data-ping-copy>${esc(s)} dates (.ics)</a>`),
+        followItem(`<a href="../../announced.ics" data-ping-copy>All dates (.ics)</a>`),
+        followItem(`<button type="button" data-copy="${SITE}${sl}/feed.xml">Copy ${esc(s)} feed URL</button>`),
+      ],
+    }));
+  }
+  mkdirSync(join(dir, 'follow', 'copied'), { recursive: true });
+  writeFileSync(join(dir, 'follow', 'copied', 'index.html'), `${head({ title: 'Copied', desc: 'The feed or calendar link was copied, or the calendar file was saved.', canonical: `${SITE}follow/copied/`, css: '../../wire.css', extra: '<meta name="robots" content="noindex">\n' })}
+<body class="wire svc">
+<header class="s-top"><a href="/follow/" class="s-back">← Follow changes</a><span class="s-brand">THE PRICE HIKE WIRE</span></header>
+<main class="s-main">
+<h1>Copied</h1>
+<p class="lede">The feed or calendar link was copied, or the calendar file was saved.</p>
+<ul class="s-follow"><li><a href="/follow/">Back to follow</a></li></ul>
+</main>
+${BEACON}
+</body>
+</html>
+`);
+
   return { rows: rows.length, R, today };
 }
 

@@ -450,7 +450,7 @@ writeFileSync(join(out, 'calculator/scan.js'), readFileSync(join(here, 'src/scan
 // Home images, logos, favicons and the link card sit at the site root.
 cpSync(join(here, 'src/scan-assets'), out, { recursive: true });
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[SITE, `${SITE}netflix/`, `${SITE}spotify/`, `${SITE}disney-plus/`, CALC, PH, ...(DATA_INDEXED ? [DATA] : [])].map((u) => `<url><loc>${u}</loc>${u === SITE ? `<lastmod>${HOME_LASTMOD}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[SITE, `${SITE}netflix/`, `${SITE}spotify/`, `${SITE}disney-plus/`, `${SITE}follow/`, `${SITE}netflix/follow/`, `${SITE}spotify/follow/`, `${SITE}disney-plus/follow/`, CALC, PH, ...(DATA_INDEXED ? [DATA] : [])].map((u) => `<url><loc>${u}</loc>${u === SITE ? `<lastmod>${HOME_LASTMOD}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
 writeFileSync(join(out, 'CNAME'), 'totalmonthlypricing.com'); // no trailing newline: same bytes as the committed file
 writeFileSync(join(out, '.nojekyll'), '');
 const wire = buildWire({ here, out, prices: data });
